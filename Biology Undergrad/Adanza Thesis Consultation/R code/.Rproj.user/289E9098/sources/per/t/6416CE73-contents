@@ -1,0 +1,467 @@
+---
+title: "SPECIES AND FUNCTIONAL DIVERSITY OF BATS ACROSS DIFFERENT HABITAT TYPES IN ALCOY, CEBU"
+subtitle: "Thesis Consultation Analysis Report (Objectives 1–3)"
+format:
+  pdf:
+    documentclass: article
+    geometry:
+      - top=25mm
+      - bottom=25mm
+      - left=20mm
+      - right=20mm
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+# Objective 1: Species Composition and Functional Trait Profiles
+
+> **Objective:** Determine the baseline species composition and functional trait profiles of bats across the different habitats in Alcoy.
+
+## Species Richness
+
+To account for differences in sampling effort and total captures across habitats, species richness was evaluated using both **Margalef's Richness Index** and **Menhinick's Richness Index**:
+
+- **Margalef's Richness Index**:
+$$
+D_{Mg} = \frac{S - 1}{\ln(N)}
+$$
+
+- **Menhinick's Richness Index**:
+$$
+D_{Mn} = \frac{S}{\sqrt{N}}
+$$
+
+where $S$ is the total number of species recorded, and $N$ is the total number of individuals captured.
+
+```{r}
+# Load species abundance data
+data1 <- read.csv("Objective1.csv")
+
+# Extract abundance counts
+abundance <- data1[, 2:14]
+abundance[] <- lapply(abundance, as.numeric)
+colnames(abundance) <- gsub("\\.", "_", colnames(abundance))
+
+# Compute species richness (S) and abundance (N)
+S <- rowSums(abundance > 0)
+N <- rowSums(abundance)
+
+# Calculate indices
+Margalef <- (S - 1) / log(N)
+Menhinick <- S / sqrt(N)
+
+richness_table <- data.frame(
+  Habitat = data1[, 1],
+  `Species (S)` = S,
+  `Abundance (N)` = N,
+  `Margalef Index` = round(Margalef, 4),
+  `Menhinick Index` = round(Menhinick, 4),
+  check.names = FALSE
+)
+
+knitr::kable(
+  richness_table,
+  caption = "Species richness metrics across habitat types in Alcoy, Cebu.",
+  booktabs = TRUE
+)
+```
+
+## Species Abundance and Relative Abundance
+
+```{r}
+# Transpose abundance matrix for clean portrait page fitting
+short_habs <- c("Sec. Mature", "Sec. Mixed", "Agri. Forest", "Plantation", "Cave", "Sewer")
+
+abundance_t <- as.data.frame(t(abundance))
+colnames(abundance_t) <- short_habs
+abundance_t$Total <- rowSums(abundance_t)
+abundance_t$Species <- gsub("_", " ", rownames(abundance_t))
+abundance_t <- abundance_t[, c("Species", short_habs, "Total")]
+rownames(abundance_t) <- NULL
+
+# Save full matrix
+write.csv(abundance, "Abundance.csv", row.names = FALSE)
+
+knitr::kable(
+  abundance_t,
+  caption = "Total individual count for each bat species across habitat types.",
+  booktabs = TRUE
+)
+```
+
+```{r}
+# Relative Abundance calculation
+RA <- sweep(abundance, 1, N, "/") * 100
+write.csv(RA, "Relative Abundance.csv", row.names = FALSE)
+
+RA_t <- as.data.frame(t(RA))
+colnames(RA_t) <- short_habs
+RA_t$Species <- gsub("_", " ", rownames(RA_t))
+RA_t <- RA_t[, c("Species", short_habs)]
+rownames(RA_t) <- NULL
+RA_t[, short_habs] <- lapply(RA_t[, short_habs], round, 2)
+
+knitr::kable(
+  RA_t,
+  caption = "Relative abundance (%) of bat species across habitat types.",
+  booktabs = TRUE
+)
+```
+
+## Functional Trait Profiles
+
+```{r}
+# Load functional traits
+traits_raw <- read.csv("Objective2.csv")
+traits_display <- traits_raw
+traits_display$Species <- gsub("_", " ", traits_display$Species)
+colnames(traits_display) <- c(
+  "Species", "Forearm (mm)", "Weight (g)", 
+  "Feeding Guild", "Foraging Stratum", "Roost Type"
+)
+
+knitr::kable(
+  traits_display,
+  caption = "Functional trait profiles of recorded bat species in Alcoy, Cebu.",
+  booktabs = TRUE
+)
+```
+
+\newpage
+
+# Objective 2: Bat Functional Diversity Indices
+
+> **Objective:** Quantify and compare bat functional diversity indices (Functional Richness, Evenness, and Divergence) among the different habitats.
+
+Functional diversity indices were computed using distance-based functional diversity (`dbFD`) via Gower's distance on continuous morphological traits (forearm length, body mass) and categorical ecological traits (feeding guild, foraging stratum, roost type).
+
+- **Functional Richness (FRic)**: Measures the volume of functional space occupied by species in the community.
+- **Functional Evenness (FEve)**: Measures the regularity of abundance distribution in functional space.
+- **Functional Divergence (FDiv)**: Measures the degree to which species abundance deviates from the functional center of gravity.
+- **Functional Dispersion (FDis)**: Average distance of species to the abundance-weighted community centroid.
+- **Rao's Quadratic Entropy (RaoQ)**: Abundance-weighted average pairwise distance between species.
+
+```{r}
+traits <- traits_raw
+rownames(traits) <- traits$Species
+traits$Species <- NULL
+traits <- traits[colnames(abundance), , drop = FALSE]
+traits$Mean_Forearm_mm <- as.numeric(traits$Mean_Forearm_mm)
+traits$Mean_Weight_g <- as.numeric(traits$Mean_Weight_g)
+traits$Feeding_guild <- as.factor(traits$Feeding_guild)
+traits$Forage_Stratum <- as.factor(traits$Forage_Stratum)
+traits$Roost_Type <- as.factor(traits$Roost_Type)
+
+# dbFD calculation (suppressing verbose console messages)
+fd_result <- FD::dbFD(
+  x = traits,
+  a = abundance,
+  w.abun = TRUE,
+  corr = "sqrt",
+  m = 2,
+  stand.FRic = TRUE,
+  calc.FRic = TRUE,
+  calc.FDiv = TRUE,
+  calc.CWM = FALSE,
+  messages = FALSE
+)
+
+fd_table <- data.frame(
+  Habitat = data1[, 1],
+  `Species (S)` = S,
+  `Abundance (N)` = N,
+  `FRic` = round(fd_result$FRic, 4),
+  `FEve` = round(fd_result$FEve, 4),
+  `FDiv` = round(fd_result$FDiv, 4),
+  `FDis` = round(fd_result$FDis, 4),
+  `RaoQ` = round(fd_result$RaoQ, 4),
+  check.names = FALSE
+)
+
+knitr::kable(
+  fd_table,
+  caption = "Bat functional diversity indices across habitat types in Alcoy, Cebu.",
+  booktabs = TRUE
+)
+```
+
+*Note: FRic, FEve, and FDiv require at least 3 species in multidimensional functional trait space. Consequently, Sewer ($S = 1$) cannot yield convex hull-based indices.*
+
+## Comparative Testing of Species Abundance Across Habitats
+
+To evaluate whether bat community abundance distributions differ significantly across habitat types, a non-parametric Kruskal-Wallis test was conducted following Shapiro-Wilk normality assessments.
+
+```{r}
+#| echo: true
+obj2.2_table <- read.csv("Objective2.2.csv")
+
+# Test for difference in Total Abundance across Habitats
+kruskal.test(Total.Abundance ~ Habitat, data = obj2.2_table)
+
+# Test for difference in Relative Abundance across Habitats
+kruskal.test(Relative.Abundance ~ Habitat, data = obj2.2_table)
+```
+
+Both total species abundance ($p < 0.05$) and relative abundance ($p < 0.05$) demonstrate statistically significant differences across habitat types, reflecting marked habitat partitioning in bat assemblage composition across mature forests, secondary mixed forests, plantations, and subterranean roost sites.
+
+\newpage
+
+# Objective 3: Local Habitat Structure Variables
+
+> **Objective:** Characterize and compare local habitat structure variables (canopy cover, tree density, diameter at breast height, and tree height) across the study sites.
+
+## Sampling Replication and Data Structure
+
+The field habitat dataset comprises 75 mist-net records. However, vegetation survey plots were established per net-line cluster rather than measured independently for each individual net, yielding **23 unique vegetation plots** across the six habitats. To prevent pseudo-replication, structural variables are primarily evaluated at the unique vegetation plot level ($n = 23$), with net-level replication maintained in secondary analyses.
+
+## Canopy Cover and Tree Density Summary
+
+```{r}
+library(dplyr)
+library(ggplot2)
+library(tidyr)
+
+habitat <- read.csv("Objective3.csv")
+
+# Deduplicate to unique vegetation plots
+habitat_plots <- habitat[!duplicated(habitat[c("HABITAT_TYPE", "CANOPY_COVER", "TREE_DENSITY")]), ]
+
+format_mean_sd <- function(x) {
+  m <- mean(x, na.rm = TRUE)
+  s <- sd(x, na.rm = TRUE)
+  if (is.na(s)) sprintf("%.1f", m) else sprintf("%.1f ± %.1f", m, s)
+}
+
+format_median_iqr <- function(x) {
+  med <- median(x, na.rm = TRUE)
+  iqr <- IQR(x, na.rm = TRUE)
+  if (is.na(iqr) || length(x) == 1) sprintf("%.1f", med) else sprintf("%.1f [%.1f]", med, iqr)
+}
+
+summary_plots <- habitat_plots |> 
+  group_by(HABITAT_TYPE) |> 
+  summarise(
+    `Plots (n)` = n(),
+    `Canopy Mean ± SD (%)` = format_mean_sd(CANOPY_COVER),
+    `Canopy Median [IQR] (%)` = format_median_iqr(CANOPY_COVER),
+    `Tree Density Mean ± SD` = format_mean_sd(TREE_DENSITY),
+    `Tree Density Median [IQR]` = format_median_iqr(TREE_DENSITY),
+    .groups = "drop"
+  )
+
+knitr::kable(
+  summary_plots,
+  caption = "Summary statistics of Canopy Cover (%) and Tree Density across unique vegetation plots (n = 23).",
+  booktabs = TRUE
+)
+```
+
+## Comparative Testing of Habitat Structure
+
+```{r}
+#| echo: true
+# Normality assessments (Shapiro-Wilk)
+shapiro.test(habitat_plots$CANOPY_COVER)
+shapiro.test(habitat_plots$TREE_DENSITY)
+
+# Kruskal-Wallis test across habitat types
+kruskal.test(CANOPY_COVER ~ HABITAT_TYPE, data = habitat_plots)
+kruskal.test(TREE_DENSITY ~ HABITAT_TYPE, data = habitat_plots)
+```
+
+The Kruskal-Wallis tests reveal marginal structural differentiation across habitat types for both canopy cover ($\chi^2 = 9.80, df = 5, p = 0.081$) and tree density ($\chi^2 = 9.56, df = 5, p = 0.089$), driven by contrasts between closed-canopy mature/plantation forests and open agricultural or subterranean sites.
+
+## Visualizations: Canopy Cover and Tree Density
+
+```{r}
+#| label: fig-canopy-density
+#| fig-cap: "Distribution of Canopy Cover (%) and Tree Density across habitat types in Alcoy, Cebu."
+#| layout-ncol: 2
+#| fig-width: 6.5
+#| fig-height: 4
+
+p_canopy <- ggplot(
+  habitat_plots,
+  aes(x = HABITAT_TYPE, y = CANOPY_COVER, fill = HABITAT_TYPE)
+) +
+  geom_boxplot(alpha = 0.65, outlier.shape = NA) +
+  geom_jitter(width = 0.15, size = 1.8, alpha = 0.7) +
+  labs(
+    title = "Canopy Cover Across Habitats",
+    x = "Habitat Type",
+    y = "Canopy Cover (%)"
+  ) +
+  theme_classic(base_size = 9) +
+  theme(
+    axis.text.x = element_text(angle = 35, hjust = 1),
+    legend.position = "none"
+  )
+
+p_density <- ggplot(
+  habitat_plots,
+  aes(x = HABITAT_TYPE, y = TREE_DENSITY, fill = HABITAT_TYPE)
+) +
+  geom_boxplot(alpha = 0.65, outlier.shape = NA) +
+  geom_jitter(width = 0.15, size = 1.8, alpha = 0.7) +
+  labs(
+    title = "Tree Density Across Habitats",
+    x = "Habitat Type",
+    y = "Number of Trees"
+  ) +
+  theme_classic(base_size = 9) +
+  theme(
+    axis.text.x = element_text(angle = 35, hjust = 1),
+    legend.position = "none"
+  )
+
+print(p_canopy)
+print(p_density)
+```
+
+\newpage
+
+## Tree Diameter at Breast Height (DBH) Distribution
+
+```{r}
+dbh_cols <- c(
+  "DBH_1030", "DBH_3150", "DBH_5170", "DBH_7190",
+  "DBH_91110", "DBH_111130", "DBH_131150", "DBH_151"
+)
+dbh_labels <- c(
+  "10-30", "31-50", "51-70", "71-90",
+  "91-110", "111-130", "131-150", ">150"
+)
+
+# Aggregate DBH counts across unique plots
+dbh_agg <- aggregate(habitat_plots[dbh_cols], by = list(Habitat = habitat_plots$HABITAT_TYPE), FUN = sum)
+colnames(dbh_agg)[2:9] <- dbh_labels
+dbh_agg$Total_Trees <- rowSums(dbh_agg[, 2:9])
+
+# Percentages
+dbh_pct <- dbh_agg
+dbh_pct[, 2:9] <- round(sweep(dbh_agg[, 2:9], 1, dbh_agg$Total_Trees, "/") * 100, 1)
+
+knitr::kable(
+  dbh_pct,
+  caption = "Distribution of tree diameter at breast height (DBH, cm) classes (percentages) across habitats.",
+  booktabs = TRUE
+)
+```
+
+```{r}
+#| label: fig-dbh
+#| fig-cap: "Proportion of recorded trees across DBH size classes for each habitat type."
+#| fig-width: 6.5
+#| fig-height: 3.8
+#| fig-align: center
+
+dbh_long <- habitat |> 
+  select(HABITAT_TYPE, NET_NO, all_of(dbh_cols)) |> 
+  pivot_longer(
+    cols = all_of(dbh_cols),
+    names_to = "DBH_CLASS",
+    values_to = "TREE_COUNT"
+  ) |> 
+  mutate(
+    DBH_CLASS = factor(
+      DBH_CLASS,
+      levels = dbh_cols,
+      labels = dbh_labels
+    )
+  )
+
+dbh_summary <- dbh_long |> 
+  group_by(HABITAT_TYPE, DBH_CLASS) |> 
+  summarise(total_trees = sum(TREE_COUNT), .groups = "drop") |> 
+  group_by(HABITAT_TYPE) |> 
+  mutate(percentage = 100 * total_trees / sum(total_trees)) |> 
+  ungroup()
+
+p_dbh <- ggplot(
+  dbh_summary,
+  aes(x = HABITAT_TYPE, y = percentage, fill = DBH_CLASS)
+) +
+  geom_col(color = "white", linewidth = 0.2) +
+  scale_y_continuous(limits = c(0, 100)) +
+  labs(
+    title = "DBH Class Distribution Across Habitats",
+    x = "Habitat Type",
+    y = "Percentage of Recorded Trees (%)",
+    fill = "DBH Class (cm)"
+  ) +
+  theme_classic(base_size = 9) +
+  theme(axis.text.x = element_text(angle = 35, hjust = 1))
+
+print(p_dbh)
+```
+
+\newpage
+
+## Tree Height Distribution
+
+```{r}
+height_cols <- c("TH_1015", "TH_1620", "TH_21")
+height_labels <- c("10-15 m", "16-20 m", ">20 m")
+
+height_agg <- aggregate(habitat_plots[height_cols], by = list(Habitat = habitat_plots$HABITAT_TYPE), FUN = sum)
+colnames(height_agg)[2:4] <- height_labels
+height_agg$Total_Trees <- rowSums(height_agg[, 2:4])
+
+height_pct <- height_agg
+height_pct[, 2:4] <- round(sweep(height_agg[, 2:4], 1, height_agg$Total_Trees, "/") * 100, 1)
+
+knitr::kable(
+  height_pct,
+  caption = "Distribution of tree height classes (percentages) across habitats.",
+  booktabs = TRUE
+)
+```
+
+```{r}
+#| label: fig-height
+#| fig-cap: "Proportion of recorded trees across height classes for each habitat type."
+#| fig-width: 6.5
+#| fig-height: 3.8
+#| fig-align: center
+
+height_long <- habitat |> 
+  select(HABITAT_TYPE, NET_NO, all_of(height_cols)) |> 
+  pivot_longer(
+    cols = all_of(height_cols),
+    names_to = "HEIGHT_CLASS",
+    values_to = "TREE_COUNT"
+  ) |> 
+  mutate(
+    HEIGHT_CLASS = factor(
+      HEIGHT_CLASS,
+      levels = height_cols,
+      labels = height_labels
+    )
+  )
+
+height_summary <- height_long |> 
+  group_by(HABITAT_TYPE, HEIGHT_CLASS) |> 
+  summarise(total_trees = sum(TREE_COUNT), .groups = "drop") |> 
+  group_by(HABITAT_TYPE) |> 
+  mutate(percentage = 100 * total_trees / sum(total_trees)) |> 
+  ungroup()
+
+p_height <- ggplot(
+  height_summary,
+  aes(x = HABITAT_TYPE, y = percentage, fill = HEIGHT_CLASS)
+) +
+  geom_col(color = "white", linewidth = 0.2) +
+  scale_y_continuous(limits = c(0, 100)) +
+  labs(
+    title = "Tree Height Distribution Across Habitats",
+    x = "Habitat Type",
+    y = "Percentage of Recorded Trees (%)",
+    fill = "Height Class"
+  ) +
+  theme_classic(base_size = 9) +
+  theme(axis.text.x = element_text(angle = 35, hjust = 1))
+
+print(p_height)
+```

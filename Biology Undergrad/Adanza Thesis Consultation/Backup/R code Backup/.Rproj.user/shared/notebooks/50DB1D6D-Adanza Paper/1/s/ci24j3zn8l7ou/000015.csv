@@ -1,0 +1,160 @@
+"0","library(tidyr)"
+"0",""
+"0",""
+"0","dbh_cols <- c("
+"0","  ""DBH_1030"", ""DBH_3150"","
+"0","  ""DBH_5170"", ""DBH_7190"","
+"0","  ""DBH_91110"", ""DBH_111130"","
+"0","  ""DBH_131150"", ""DBH_151"""
+"0",")"
+"0",""
+"0","height_cols <- c("
+"0","  ""TH_1015"", ""TH_1620"", ""TH_21"""
+"0",")"
+"0",""
+"0","dbh_long <- habitat |> "
+"0","  select("
+"0","    HABITAT_TYPE,"
+"0","    NET_NO,"
+"0","    all_of(dbh_cols)"
+"0","  ) |> "
+"0","  pivot_longer("
+"0","    cols = all_of(dbh_cols),"
+"0","    names_to = ""DBH_CLASS"","
+"0","    values_to = ""TREE_COUNT"""
+"0","  ) |> "
+"0","  mutate("
+"0","    DBH_CLASS = factor("
+"0","      DBH_CLASS,"
+"0","      levels = dbh_cols,"
+"0","      labels = c("
+"0","        ""10-30"", ""31-50"", ""51-70"","
+"0","        ""71-90"", ""91-110"","
+"0","        ""111-130"", ""131-150"", "">150"""
+"0","      )"
+"0","    )"
+"0","  )"
+"0",""
+"0","#head(dbh_long)"
+"0",""
+"0",""
+"0",""
+"0",""
+"0",""
+"0",""
+"0","dbh_summary <- dbh_long |> "
+"0","  group_by(HABITAT_TYPE, DBH_CLASS) |> "
+"0","  summarise("
+"0","    total_trees = sum(TREE_COUNT),"
+"0","    .groups = ""drop"""
+"0","  ) |> "
+"0","  group_by(HABITAT_TYPE) |> "
+"0","  mutate("
+"0","    percentage = 100 * total_trees /"
+"0","      sum(total_trees)"
+"0","  ) |> "
+"0","  ungroup()"
+"0",""
+"0","print(dbh_summary, n = Inf)"
+"1","[38;5;246m# A tibble: 48 × 4[39m
+"
+"1","   HABITAT_TYPE            DBH_CLASS total_trees percentage
+"
+"1","   [3m[38;5;246m<chr>[39m[23m                   [3m[38;5;246m<fct>[39m[23m           [3m[38;5;246m<dbl>[39m[23m      [3m[38;5;246m<dbl>[39m[23m
+"
+"1","[38;5;250m 1[39m Agricultural Forest     10-30              12     66.7  
+"
+"1","[38;5;250m 2[39m Agricultural Forest     31-50               6     33.3  
+"
+"1","[38;5;250m 3[39m Agricultural Forest     51-70               0      0    
+"
+"1","[38;5;250m 4[39m Agricultural Forest     71-90               0      0    
+"
+"1","[38;5;250m 5[39m Agricultural Forest     91-110              0      0    
+"
+"1","[38;5;250m 6[39m Agricultural Forest     111-130             0      0    
+"
+"1","[38;5;250m 7[39m Agricultural Forest     131-150             0      0    
+"
+"1","[38;5;250m 8[39m Agricultural Forest     >150                0      0    
+"
+"1","[38;5;250m 9[39m Cave                    10-30              35     68.6  
+"
+"1","[38;5;250m10[39m Cave                    31-50              12     23.5  
+"
+"1","[38;5;250m11[39m Cave                    51-70               4      7.84 
+"
+"1","[38;5;250m12[39m Cave                    71-90               0      0    
+"
+"1","[38;5;250m13[39m Cave                    91-110              0      0    
+"
+"1","[38;5;250m14[39m Cave                    111-130             0      0    
+"
+"1","[38;5;250m15[39m Cave                    131-150             0      0    
+"
+"1","[38;5;250m16[39m Cave                    >150                0      0    
+"
+"1","[38;5;250m17[39m Plantation Forest       10-30             353     70.7  
+"
+"1","[38;5;250m18[39m Plantation Forest       31-50             119     23.8  
+"
+"1","[38;5;250m19[39m Plantation Forest       51-70              19      3.81 
+"
+"1","[38;5;250m20[39m Plantation Forest       71-90               4      0.802
+"
+"1","[38;5;250m21[39m Plantation Forest       91-110              4      0.802
+"
+"1","[38;5;250m22[39m Plantation Forest       111-130             0      0    
+"
+"1","[38;5;250m23[39m Plantation Forest       131-150             0      0    
+"
+"1","[38;5;250m24[39m Plantation Forest       >150                0      0    
+"
+"1","[38;5;250m25[39m Secondary Mature Forest 10-30            [4m1[24m359     86.9  
+"
+"1","[38;5;250m26[39m Secondary Mature Forest 31-50             127      8.13 
+"
+"1","[38;5;250m27[39m Secondary Mature Forest 51-70              27      1.73 
+"
+"1","[38;5;250m28[39m Secondary Mature Forest 71-90               7      0.448
+"
+"1","[38;5;250m29[39m Secondary Mature Forest 91-110             13      0.832
+"
+"1","[38;5;250m30[39m Secondary Mature Forest 111-130             6      0.384
+"
+"1","[38;5;250m31[39m Secondary Mature Forest 131-150            12      0.768
+"
+"1","[38;5;250m32[39m Secondary Mature Forest >150               12      0.768
+"
+"1","[38;5;250m33[39m Secondary Mixed Forest  10-30             304     93.8  
+"
+"1","[38;5;250m34[39m Secondary Mixed Forest  31-50              20      6.17 
+"
+"1","[38;5;250m35[39m Secondary Mixed Forest  51-70               0      0    
+"
+"1","[38;5;250m36[39m Secondary Mixed Forest  71-90               0      0    
+"
+"1","[38;5;250m37[39m Secondary Mixed Forest  91-110              0      0    
+"
+"1","[38;5;250m38[39m Secondary Mixed Forest  111-130             0      0    
+"
+"1","[38;5;250m39[39m Secondary Mixed Forest  131-150             0      0    
+"
+"1","[38;5;250m40[39m Secondary Mixed Forest  >150                0      0    
+"
+"1","[38;5;250m41[39m Sewer                   10-30              13     86.7  
+"
+"1","[38;5;250m42[39m Sewer                   31-50               2     13.3  
+"
+"1","[38;5;250m43[39m Sewer                   51-70               0      0    
+"
+"1","[38;5;250m44[39m Sewer                   71-90               0      0    
+"
+"1","[38;5;250m45[39m Sewer                   91-110              0      0    
+"
+"1","[38;5;250m46[39m Sewer                   111-130             0      0    
+"
+"1","[38;5;250m47[39m Sewer                   131-150             0      0    
+"
+"1","[38;5;250m48[39m Sewer                   >150                0      0    
+"

@@ -1,0 +1,14 @@
+﻿Species,Mean_Forearm_mm,Mean_Weight_g,Feeding_guild,Forage_Stratum,Roost_Type
+Haplonycteris_fischeri,52.5,22.6,Frugivore,Canopy,Foliage and Tree
+Nyctimene_rabori,89.8,66.6,Frugivore,Canopy,Foliage and Tree
+Cynopterus_luzoniensis,63,36.3,Frugivore,Understory and Canopy,Foliage and Tree
+Ptenochirus_jagorii,84.1,69,Frugivore,"Understory, Canopy",Foliage and Tree 
+Rousettus_amplexicaudatus,80.1,66.7,Frugo-nectarivore,Canopy,Cave
+Pteropus_pumilus,90,75,Frugivore,High Canopy,Foliage and Tree
+Macroglossus_minimus,43.2,91.5,Nectarivore,Understory ,Foliage and Tree
+Eonycteris_spelaea,68.7,61.5,Nectarivore,Canopy,Cave
+Harpyionycteris_whiteheadi,87,125,Frugivore,High Canopy,Foliage and Tree
+Rhinolophus_virgo,40.7,4.4,Insectivore,Understory,Cave/Crevices
+Rhinolophus_arcuatus_small,44.3,6,Insectivore,Understory,Cave/Crevices
+Rhinolophus_arcuatus_large,49,9,Insectivore,Understory,Cave/Crevices
+Hipposideros_obscurus,42.7,5.5,Insectivore,Understory,Sewer/Cave

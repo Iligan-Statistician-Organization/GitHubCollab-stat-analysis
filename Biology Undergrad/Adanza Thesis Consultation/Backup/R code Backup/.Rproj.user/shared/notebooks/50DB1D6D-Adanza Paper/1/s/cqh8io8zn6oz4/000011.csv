@@ -1,0 +1,85 @@
+"0",""
+"0","height_long <- habitat |> "
+"0","  select("
+"0","    HABITAT_TYPE,"
+"0","    NET_NO,"
+"0","    all_of(height_cols)"
+"0","  ) |> "
+"0","  pivot_longer("
+"0","    cols = all_of(height_cols),"
+"0","    names_to = ""HEIGHT_CLASS"","
+"0","    values_to = ""TREE_COUNT"""
+"0","  ) |> "
+"0","  mutate("
+"0","    HEIGHT_CLASS = factor("
+"0","      HEIGHT_CLASS,"
+"0","      levels = height_cols,"
+"0","      labels = c("
+"0","        ""10-15 m"","
+"0","        ""16-20 m"","
+"0","        "">20 m"""
+"0","      )"
+"0","    )"
+"0","  )"
+"0",""
+"0","#head(height_long)"
+"0",""
+"0",""
+"0",""
+"0",""
+"0","height_summary <- height_long |> "
+"0","  group_by(HABITAT_TYPE, HEIGHT_CLASS) |> "
+"0","  summarise("
+"0","    total_trees = sum(TREE_COUNT),"
+"0","    .groups = ""drop"""
+"0","  ) |> "
+"0","  group_by(HABITAT_TYPE) |> "
+"0","  mutate("
+"0","    percentage = 100 * total_trees /"
+"0","      sum(total_trees)"
+"0","  ) |> "
+"0","  ungroup()"
+"0",""
+"0","print(height_summary, n = Inf)"
+"1","[38;5;246m# A tibble: 18 × 4[39m
+"
+"1","   HABITAT_TYPE            HEIGHT_CLASS total_trees percentage
+"
+"1","   [3m[38;5;246m<chr>[39m[23m                   [3m[38;5;246m<fct>[39m[23m              [3m[38;5;246m<dbl>[39m[23m      [3m[38;5;246m<dbl>[39m[23m
+"
+"1","[38;5;250m 1[39m Agricultural Forest     10-15 m                6      33.3 
+"
+"1","[38;5;250m 2[39m Agricultural Forest     16-20 m               12      66.7 
+"
+"1","[38;5;250m 3[39m Agricultural Forest     >20 m                  0       0   
+"
+"1","[38;5;250m 4[39m Cave                    10-15 m               33      64.7 
+"
+"1","[38;5;250m 5[39m Cave                    16-20 m               13      25.5 
+"
+"1","[38;5;250m 6[39m Cave                    >20 m                  5       9.80
+"
+"1","[38;5;250m 7[39m Plantation Forest       10-15 m              328      65.7 
+"
+"1","[38;5;250m 8[39m Plantation Forest       16-20 m              122      24.4 
+"
+"1","[38;5;250m 9[39m Plantation Forest       >20 m                 49       9.82
+"
+"1","[38;5;250m10[39m Secondary Mature Forest 10-15 m             [4m1[24m351      86.4 
+"
+"1","[38;5;250m11[39m Secondary Mature Forest 16-20 m              161      10.3 
+"
+"1","[38;5;250m12[39m Secondary Mature Forest >20 m                 51       3.26
+"
+"1","[38;5;250m13[39m Secondary Mixed Forest  10-15 m              196      60.5 
+"
+"1","[38;5;250m14[39m Secondary Mixed Forest  16-20 m              128      39.5 
+"
+"1","[38;5;250m15[39m Secondary Mixed Forest  >20 m                  0       0   
+"
+"1","[38;5;250m16[39m Sewer                   10-15 m               15     100   
+"
+"1","[38;5;250m17[39m Sewer                   16-20 m                0       0   
+"
+"1","[38;5;250m18[39m Sewer                   >20 m                  0       0   
+"
