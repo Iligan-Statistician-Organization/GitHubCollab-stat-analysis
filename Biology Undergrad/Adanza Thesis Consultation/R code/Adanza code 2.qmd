@@ -9,14 +9,9 @@ library(dplyr)
 library(flextable)
 ```
 
-
-
-
-
 # Objective 1
+
 Determine the baseline species composition & functional trait profiles of bats across the different habitats in Alcoy
-
-
 
 ```{r}
 #=============================
@@ -110,75 +105,14 @@ ft
 
 ```
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 # Objective 2
+
 Quantify and compare bat functional diversity indices (Functional Richness, evenness, divergence) among the different habitats
 
-
-
-
 # Objective 3
+
 Characterize and Compare local habitat structure variables across the study sites
 
-
-
-
-
 # Objective 4
+
 Determine the relationship between local habitat structure variables and bat functional diversity indices across study sites
-
-
