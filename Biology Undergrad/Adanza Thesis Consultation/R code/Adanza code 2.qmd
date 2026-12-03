@@ -4,23 +4,181 @@ format: pdf
 editor: visual
 ---
 
-## Quarto
-
-Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
-
-## Running Code
-
-When you click the **Render** button a document will be generated that includes both content and the output of embedded code. You can embed code like this:
-
 ```{r}
-1 + 1
+library(dplyr)
+library(flextable)
 ```
 
-You can add options to executable code like this
+
+
+
+
+# Objective 1
+Determine the baseline species composition & functional trait profiles of bats across the different habitats in Alcoy
+
+
 
 ```{r}
-#| echo: false
-2 * 2
+#=============================
+# Abundance table
+#=============================
+
+occ_data <- read.csv("Objective1.csv")
+occ_data$HABITAT.TYPES <- as.factor(occ_data$HABITAT.TYPES)
+occ_data <- occ_data |> 
+  rename(HS = Haplonycteris.fischeri,
+         NR = Nyctimene.rabori,
+         CL = Cynopterus.luzoniensis,
+         PJ = Ptenochirus_jagorii,
+         RA = Rousettus_amplexicaudatus,
+         PP = Pteropus_pumilus,
+         MM = Macroglossus_minimus,
+         ES = Eonycteris_spelaea,
+         HW = Harpyionycteris_whiteheadi,
+         RV = Rhinolophus_virgo,
+         RAS = Rhinolophus_arcuatus_small,
+         RAL = Rhinolophus_arcuatus_large,
+         HO = Hipposideros_obscurus,
+         ) |>
+  mutate(Total_bats_per_habitat = rowSums(pick(where(is.integer))))
+
+#=============================
+# Calculating Relative Abundance and display together with abundance
+#=============================
+
+rel_abundance_data <- occ_data |> 
+  mutate(HS = HS/Total_bats_per_habitat,
+         NR = NR/Total_bats_per_habitat,
+         CL = CL/Total_bats_per_habitat,
+         PJ = PJ/Total_bats_per_habitat,
+         RA = RA/Total_bats_per_habitat,
+         PP = PP/Total_bats_per_habitat,
+         MM = MM/Total_bats_per_habitat,
+         ES = ES/Total_bats_per_habitat,
+         HW = HW/Total_bats_per_habitat,
+         RV = RV/Total_bats_per_habitat,
+         RAS = RAS/Total_bats_per_habitat,
+         RAL = RAL/Total_bats_per_habitat,
+         HO = HO/Total_bats_per_habitat
+         # Total_bats_per_habitat = NULL
+         )
+
+
+
+df1 <- occ_data
+df2 <- rel_abundance_data
+
+# Create a copy of the first data frame
+combined <- df1
+
+# Match the habitat order of the two data frames
+df2 <- df2[match(df1[[1]], df2[[1]]), ]
+
+# Identify the species columns (excluding first and last)
+species <- names(df1)[-c(1, ncol(df1))]
+
+# Combine corresponding species values
+for (sp in species) {
+  combined[[sp]] <- sprintf("%d (%.2f)",
+                            df1[[sp]],
+                            df2[[sp]])
+}
+
+# print(combined)
+
+
+ft <- flextable(combined) |>
+  theme_booktabs() |>
+  font(fontname = "Times New Roman", part = "all") |>
+  fontsize(size = 12, part = "all") |>
+  bold(part = "header") |>
+  italic(j = 2:(ncol(combined) - 1), part = "header") |>
+  bold(j = ncol(combined), part = "body") |>
+  align(align = "center", part = "all") |>
+  align(j = 1, align = "left", part = "body") |>
+  set_caption(
+    "Absolute and relative abundance of bat species 
+    across different habitat types in Alcoy, Cebu."
+  ) |>
+  # add_footer_lines(
+  #   values = "Note: Values in parentheses represent 
+  #             relative abundance (%)."
+  # ) |>
+  autofit()
+
+ft
+
 ```
 
-The `echo: false` option disables the printing of code (only output is displayed).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# Objective 2
+Quantify and compare bat functional diversity indices (Functional Richness, evenness, divergence) among the different habitats
+
+
+
+
+# Objective 3
+Characterize and Compare local habitat structure variables across the study sites
+
+
+
+
+
+# Objective 4
+Determine the relationship between local habitat structure variables and bat functional diversity indices across study sites
+
+

@@ -1,0 +1,42 @@
+# Overall goal of her thesis
+
+does the habitat support those kind of species in Cebu
+
+
+## Objective 1
+Determine the baseline species composition & functional trait profiles of bats across the different habitats in Alcoy
+
+
+### What I plan to do in Obj1
+find out abundance and relative abundance per species by habitat with CPUE(standardized) accounting for sampling effort
+group by habitat then do descriptive for the traits by species
+
+
+## Objective 2
+Quntify and compare bat functional diversity indices (Functional Richness, evenness, divergence) among the different habitats
+
+
+### What I plan to do in Obj2
+Find out how to use FD package in R
+she also suggest to do ifelse ANOVA, Kruskal
+
+
+## Objective 3
+Characterize and Compare local habitat structure variables across the study sites
+
+
+### What I plan to do in Obj3
+do ANOVA for each then try MANOVA
+for the sig diff, do post-hoc ifelse Tukey's, Dunn's
+
+
+## Objective 4
+Determine the relationship between local habitat structure variables and bat functional diversity indices across study sites
+
+
+### What I plan to do in Obj4
+Model GLM
+check normality of residuals
+proceed whether para or non para
+diagnostics
+model fitting
