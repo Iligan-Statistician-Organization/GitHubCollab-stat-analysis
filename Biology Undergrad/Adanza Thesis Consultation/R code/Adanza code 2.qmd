@@ -117,22 +117,21 @@ ft
 
 heatmap_data <- occ_data |> mutate(Total_bats_per_habitat = NULL)
 
+names(heatmap_data)[1] <- "Habitat"
+
+
 heatmap_data <- heatmap_data |>
   pivot_longer(
-    cols = HABITAT.TYPES,
+    cols = -Habitat,
     names_to = "Species",
     values_to = "Abundance"
   )
 
-
 ggplot(heatmap_data,
-       aes(x = Species, y = HABITAT.TYPES, fill = Abundance)) +
+       aes(x = Species, y = Habitat, fill = Abundance)) +
   geom_tile(color = "white", linewidth = 0.5) +
   geom_text(aes(label = Abundance), size = 3.5) +
-  scale_fill_gradient(
-    low = "#FFFFFF",
-    high = "#2166AC"
-  ) +
+  scale_fill_distiller(palette = "YlOrRd", direction = 1) +
   labs(
     x = "Bat Species",
     y = "Habitat Type",
@@ -147,15 +146,54 @@ ggplot(heatmap_data,
     ),
     panel.grid = element_blank()
   )
-
-
 ```
 
 
 
+```{r}
+#=========================================
+# Catch Per Unit Effort(CPUE)
+#=========================================
+
+sampling_data <- read.csv("samplingeffort.csv")
+
+sampling_data <- sampling_data |> 
+  mutate(Habitat_Type = as.factor(Habitat_Type),
+         Total_effort = rowSums(pick(where(is.integer)))
+         )
+
+cpue_data <- occ_data |> 
+  left_join(sampling_data |> 
+              select(Habitat_Type, Total_effort),
+            by = c("HABITAT.TYPES" = "Habitat_Type")
+            )
+
+
+cpue_data <- cpue_data |>
+  mutate(
+    across(all_of(species), ~ .x / Total_effort),
+    Total_CPUE = Total_bats_per_habitat / Total_effort
+  ) |>
+  select(
+    HABITAT.TYPES,
+    all_of(species),
+    Total_CPUE
+  )
+
+print(cpue_data)
+```
 
 
 
+```{r}
+#=========================================
+# Descriptive on Functinal Traits
+#=========================================
+
+
+
+
+```
 
 
 
