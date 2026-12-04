@@ -367,6 +367,70 @@ print(FD_table)
 
 Characterize and Compare local habitat structure variables across the study sites
 
+
+
+```{r}
+habitat_data <- read.csv("Objective3.csv")
+habitat_data$HABITAT_TYPE <- as.factor(habitat_data$HABITAT_TYPE)
+habitat_data$NET_NO <- as.factor(habitat_data$NET_NO)
+
+
+
+
+
+
+
+
+
+
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # Objective 4
 
 Determine the relationship between local habitat structure variables and bat functional diversity indices across study sites
