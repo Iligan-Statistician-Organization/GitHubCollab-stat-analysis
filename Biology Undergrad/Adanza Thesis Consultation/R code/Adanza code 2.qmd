@@ -4,11 +4,14 @@ format: pdf
 editor: visual
 ---
 
+# Libraries
 ```{r}
 library(dplyr)
 library(ggplot2)
 library(tidyr)
 library(flextable)
+library(FD)
+library(fundiversity)
 ```
 
 # Objective 1
@@ -228,6 +231,137 @@ print(ft_data)
 # Objective 2
 
 Quantify and compare bat functional diversity indices (Functional Richness, evenness, divergence) among the different habitats
+
+
+
+```{r}
+# abundance_data <- occ_data |> mutate(HABITAT.TYPES = NULL ,Total_bats_per_habitat = NULL)
+# 
+# trait_data <- ft_data |> 
+#   mutate(
+#     Species = replace_values(Species, from = c("Haplonycteris_fischeri","Nyctimene_rabori","Cynopterus_luzoniensis","Ptenochirus_jagorii","Rousettus_amplexicaudatus","Pteropus_pumilus","Macroglossus_minimus","Eonycteris_spelaea","Harpyionycteris_whiteheadi","Rhinolophus_virgo","Rhinolophus_arcuatus_small","Rhinolophus_arcuatus_large","Hipposideros_obscurus"),
+#                              to = c("HF","NR","CL","PJ","RA","PP","MM","ES","HW","RV","RAS","RAL","HO"))
+#   )
+
+
+# Cleaning and Organizing the data for FD package
+
+abundance_data <- read.csv("Objective1.csv")
+
+# Assign habitat names as row names
+rownames(abundance_data) <- abundance_data$HABITAT.TYPES
+
+# Remove habitat column
+abundance_data$HABITAT.TYPES <- NULL
+
+# Replace underscores with periods in species names
+colnames(abundance_data) <- gsub(
+  "_", ".", colnames(abundance_data)
+)
+
+# Convert to matrix
+abundance_data <- as.matrix(abundance_data)
+
+#---------------------------------------------------------------------
+
+
+
+trait_data <- read.csv("functionaltrait.csv")
+
+# Assign species names as row names
+rownames(trait_data) <- trait_data$Species
+
+# Remove Species column
+trait_data$Species <- NULL
+
+# Convert categorical traits to factors
+trait_data <- trait_data |>
+  mutate(across(
+    where(is.character),
+    ~ as.factor(trimws(.x))
+  ))
+
+#--------------------------------------------------------------------
+
+trait_data <- trait_data[
+  colnames(abundance_data),
+  ,
+  drop = FALSE
+]
+
+FD_results <- FD::dbFD(
+  x = trait_data,
+  a = abundance_data,
+  w.abun = TRUE,
+  corr = "lingoes",
+  m = 2,
+  stand.FRic = TRUE,
+  calc.FRic = TRUE,
+  calc.FDiv = TRUE,
+  calc.CWM = FALSE,
+  messages = TRUE
+)
+
+
+FD_table <- data.frame(
+  Habitat = rownames(abundance_data),
+  Species_Richness = FD_results$nbsp,
+  FRic = FD_results$FRic,
+  FEve = FD_results$FEve,
+  FDiv = FD_results$FDiv,
+  row.names = NULL
+)
+
+print(FD_table)
+
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 # Objective 3
 
