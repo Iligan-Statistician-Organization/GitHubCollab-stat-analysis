@@ -1,0 +1,19 @@
+
+    Ampalaya     Balatong Dragon Fruit         Gabi     Kalabasa       Kamote         Mais 
+           1            1            1            9            2            1            4 
+      Petsay      Repolyo       Saging       Sayote      Sibuyas         Sili String Beans 
+           1            1            1            7           13            1            5 
+      Talong 
+           4 
+
+	Kruskal-Wallis rank sum test
+
+data:  Shannon by Crop_Type
+Kruskal-Wallis chi-squared = 13.913, df = 14, p-value = 0.4562
+
+
+	Kruskal-Wallis rank sum test
+
+data:  Relative_Abundance by Crop_Type
+Kruskal-Wallis chi-squared = 6.4689, df = 14, p-value = 0.9533
+

@@ -1,0 +1,9 @@
+"Management_Practice","Response_Variable","N","Spearman_Rho","P_Value"
+"Herbicide Frequency","Shannon Diversity",50,-0.203201067321984,0.156974333934471
+"Herbicide Frequency","Relative Abundance",50,-0.0637472453613304,0.660076271284649
+"Herbicide Intensity","Shannon Diversity",52,-0.0024267177482372,0.986377634067671
+"Herbicide Intensity","Relative Abundance",52,0.0799887708048675,0.57296505771417
+"Pesticide Frequency","Shannon Diversity",43,0.287707973675338,0.0613719279064067
+"Pesticide Frequency","Relative Abundance",43,-0.168915646271095,0.278888905058838
+"Pesticide Intensity","Shannon Diversity",44,0.301625752061925,0.0466161647092987
+"Pesticide Intensity","Relative Abundance",44,0.228288192859885,0.136103490639969

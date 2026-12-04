@@ -1,0 +1,5 @@
+"Management_Practice","Response_Variable","Chi_Square","DF","P_Value"
+"Herbicide Type","Shannon Diversity",12.2558448973692,14,0.585764714832144
+"Herbicide Type","Relative Abundance",10.048713352685,14,0.758613357239746
+"Pesticide Type","Shannon Diversity",27.0923115883306,23,0.252059233632006
+"Pesticide Type","Relative Abundance",20.8167134831461,23,0.592279627925394

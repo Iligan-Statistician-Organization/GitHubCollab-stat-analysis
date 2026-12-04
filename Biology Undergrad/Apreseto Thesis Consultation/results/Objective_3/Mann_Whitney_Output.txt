@@ -1,0 +1,17 @@
+
+  Active Inactive 
+      50        2 
+
+	Wilcoxon rank sum test with continuity correction
+
+data:  Shannon by Activity_Status
+W = 49, p-value = 0.981
+alternative hypothesis: true location shift is not equal to 0
+
+
+	Wilcoxon rank sum test with continuity correction
+
+data:  Relative_Abundance by Activity_Status
+W = 41, p-value = 0.6852
+alternative hypothesis: true location shift is not equal to 0
+

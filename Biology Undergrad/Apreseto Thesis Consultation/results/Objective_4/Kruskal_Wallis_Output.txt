@@ -1,0 +1,36 @@
+
+Ace Furry   Acefury  Clearout  Fineseed      Fury   Manager Megatonic     Mower      None 
+        1         9         1         1         1         1         2         1         1 
+    Shine   Simodes     Slash   Supreme Thickburn  Tickweed 
+        5         1        16         1         2         4 
+
+	Kruskal-Wallis rank sum test
+
+data:  Shannon by Herbicide_Type
+Kruskal-Wallis chi-squared = 12.256, df = 14, p-value = 0.5858
+
+
+	Kruskal-Wallis rank sum test
+
+data:  Relative_Abundance by Herbicide_Type
+Kruskal-Wallis chi-squared = 10.049, df = 14, p-value = 0.7586
+
+
+    Acacia    Agrimix      Alika    Benevia   Brofreya   Bushwack      Exalt   Finesave    Folicur 
+         1          1          2          1          2          1          1          2          1 
+   Formula       Gold    Insipio     Lanate     Magnum    Manager  Megatonic Megatonic, Megatronic 
+         1          1          1          1          1          1          9          1          1 
+     Mixed     Powder   Silitron    Simodes    Simodis   Tickweed 
+         2          1          1          4          4          1 
+
+	Kruskal-Wallis rank sum test
+
+data:  Shannon by Pesticide_Type
+Kruskal-Wallis chi-squared = 27.092, df = 23, p-value = 0.2521
+
+
+	Kruskal-Wallis rank sum test
+
+data:  Relative_Abundance by Pesticide_Type
+Kruskal-Wallis chi-squared = 20.817, df = 23, p-value = 0.5923
+

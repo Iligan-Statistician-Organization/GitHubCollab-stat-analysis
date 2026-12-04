@@ -1,0 +1,80 @@
+
+	Spearman's rank correlation rho
+
+data:  management_data$Herbicide_Freq_Num and management_data$Shannon
+S = 25057, p-value = 0.157
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+       rho 
+-0.2032011 
+
+
+	Spearman's rank correlation rho
+
+data:  management_data$Herbicide_Freq_Num and management_data$Relative_Abundance
+S = 22153, p-value = 0.6601
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+        rho 
+-0.06374725 
+
+
+	Spearman's rank correlation rho
+
+data:  management_data$Herbicide_Int_Num and management_data$Shannon
+S = 23483, p-value = 0.9864
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+         rho 
+-0.002426718 
+
+
+	Spearman's rank correlation rho
+
+data:  management_data$Herbicide_Int_Num and management_data$Relative_Abundance
+S = 21552, p-value = 0.573
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+       rho 
+0.07998877 
+
+
+	Spearman's rank correlation rho
+
+data:  management_data$Pesticide_Freq_Num and management_data$Shannon
+S = 9433.6, p-value = 0.06137
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+     rho 
+0.287708 
+
+
+	Spearman's rank correlation rho
+
+data:  management_data$Pesticide_Freq_Num and management_data$Relative_Abundance
+S = 15481, p-value = 0.2789
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+       rho 
+-0.1689156 
+
+
+	Spearman's rank correlation rho
+
+data:  management_data$Pesticide_Int_Num and management_data$Shannon
+S = 9909.9, p-value = 0.04662
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+      rho 
+0.3016258 
+
+
+	Spearman's rank correlation rho
+
+data:  management_data$Pesticide_Int_Num and management_data$Relative_Abundance
+S = 10951, p-value = 0.1361
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+      rho 
+0.2282882 
+

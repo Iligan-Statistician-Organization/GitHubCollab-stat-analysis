@@ -1,0 +1,416 @@
+"Farm_Order","Farm_Code","Species","Individuals","Presence"
+1,"ALCA01","Asian Glossy Starling",1,1
+1,"ALCA01","Balicassiao",4,1
+1,"ALCA01","Collared Kingfisher",1,1
+1,"ALCA01","Coppersmith Barbet",1,1
+1,"ALCA01","Eurasian Tree Sparrow",3,1
+1,"ALCA01","Everett's White-eye",2,1
+1,"ALCA01","Philippine Bulbul",1,1
+1,"ALCA01","Red-keeled Flowerpecker",2,1
+1,"ALCA01","Tawny Grassbird",1,1
+2,"ALCA02","Colasisi",1,1
+2,"ALCA02","Collared Kingfisher",2,1
+2,"ALCA02","Eurasian Tree Sparrow",1,1
+2,"ALCA02","Glossy Swiftlet",1,1
+2,"ALCA02","Tawny Grassbird",1,1
+2,"ALCA02","White-bellied Munia",13,1
+3,"ALCA03","Black-naped Monarch",1,1
+3,"ALCA03","Buff-eared Brown Dove",2,1
+3,"ALCA03","Collared Kingfisher",2,1
+3,"ALCA03","Coppersmith Barbet",1,1
+3,"ALCA03","Grey-streaked Flycatcher",1,1
+3,"ALCA03","Mangrove Blue Flycatcher",1,1
+3,"ALCA03","Philippine Bulbul",1,1
+3,"ALCA03","Red-keeled Flowerpecker",1,1
+3,"ALCA03","Striated Grassbird",1,1
+3,"ALCA03","White-breasted Woodswallow",1,1
+4,"ALCA04","Chestnut Munia",2,1
+4,"ALCA04","Collared Kingfisher",2,1
+4,"ALCA04","Eurasian Tree Sparrow",3,1
+4,"ALCA04","Uniform Swiftlet",1,1
+4,"ALCA04","White-bellied Munia",1,1
+4,"ALCA04","White-breasted Woodswallow",9,1
+5,"ALCA05","Chestnut Munia",2,1
+5,"ALCA05","Collared Kingfisher",1,1
+5,"ALCA05","Eurasian Tree Sparrow",3,1
+5,"ALCA05","Glossy Swiftlet",1,1
+5,"ALCA05","White-bellied Munia",1,1
+5,"ALCA05","White-breasted Woodswallow",9,1
+6,"ALCA06","Collared Kingfisher",2,1
+6,"ALCA06","Coppersmith Barbet",2,1
+6,"ALCA06","Eurasian Tree Sparrow",1,1
+6,"ALCA06","Pygmy Swiftlet",1,1
+7,"ALCA07","Collared Kingfisher",1,1
+7,"ALCA07","Common Moorhen",1,1
+7,"ALCA07","Eurasian Tree Sparrow",1,1
+7,"ALCA07","Glossy Swiftlet",2,1
+7,"ALCA07","Philippine Pied Fantail",2,1
+7,"ALCA07","Pygmy Swiftlet",2,1
+8,"ALCA08","Chestnut Munia",3,1
+8,"ALCA08","Eurasian Tree Sparrow",3,1
+8,"ALCA08","Glossy Swiftlet",3,1
+8,"ALCA08","Olive-backed Sunbird",1,1
+8,"ALCA08","Tawny Grassbird",1,1
+8,"ALCA08","White-bellied Munia",2,1
+9,"ALCA09","Asian Glossy Starling",22,1
+9,"ALCA09","Collared Kingfisher",2,1
+9,"ALCA09","Pygmy Swiftlet",1,1
+9,"ALCA09","Swiftlet",1,1
+10,"ALCA10","Asian Glossy Starling",3,1
+10,"ALCA10","Colasisi",1,1
+10,"ALCA10","Collared Kingfisher",2,1
+10,"ALCA10","Eurasian Tree Sparrow",2,1
+10,"ALCA10","Glossy Swiftlet",2,1
+10,"ALCA10","Pygmy Swiftlet",3,1
+10,"ALCA10","Tawny Grassbird",1,1
+10,"ALCA10","Uniform Swiftlet",2,1
+11,"ALCA11","Asian Glossy Starling",1,1
+11,"ALCA11","Buff-eared Brown Dove",2,1
+11,"ALCA11","Collared Kingfisher",1,1
+11,"ALCA11","Eurasian Tree Sparrow",1,1
+11,"ALCA11","Everett's White-eye",2,1
+11,"ALCA11","Olive-backed Sunbird",1,1
+11,"ALCA11","Philippine Bulbul",2,1
+11,"ALCA11","Philippine Pied Fantail",2,1
+11,"ALCA11","Pygmy Swiftlet",2,1
+11,"ALCA11","Swiftlet",1,1
+11,"ALCA11","Yellow-vented Bulbul",1,1
+12,"ALCA12","Buff-eared Brown Dove",2,1
+12,"ALCA12","Collared Kingfisher",2,1
+12,"ALCA12","Glossy Swiftlet",2,1
+12,"ALCA12","Grey-streaked Flycatcher",1,1
+12,"ALCA12","Philippine Bulbul",2,1
+12,"ALCA12","Pygmy Swiftlet",1,1
+12,"ALCA12","Red-keeled Flowerpecker",1,1
+12,"ALCA12","Striated Grassbird",4,1
+12,"ALCA12","Swiftlet",2,1
+13,"ALCA13","Asian Glossy Starling",3,1
+13,"ALCA13","Buff-eared Brown Dove",2,1
+13,"ALCA13","Collared Kingfisher",3,1
+13,"ALCA13","Coppersmith Barbet",3,1
+13,"ALCA13","Philippine Bulbul",2,1
+13,"ALCA13","Swiftlet",1,1
+14,"ALCA14","Collared Kingfisher",1,1
+14,"ALCA14","Crimson Sunbird",1,1
+14,"ALCA14","Elegant Tit",1,1
+14,"ALCA14","Eurasian Tree Sparrow",1,1
+14,"ALCA14","Everett's White-eye",1,1
+14,"ALCA14","Olive-backed Sunbird",1,1
+14,"ALCA14","Spotted Imperial Pigeon",1,1
+15,"ALCA15","Everett's White-eye",2,1
+15,"ALCA15","Olive-backed Sunbird",3,1
+15,"ALCA15","Red-keeled Flowerpecker",1,1
+15,"ALCA15","Striated Grassbird",1,1
+16,"ALCA16","Asian Glossy Starling",1,1
+16,"ALCA16","Collared Kingfisher",1,1
+16,"ALCA16","Coppersmith Barbet",1,1
+16,"ALCA16","Glossy Swiftlet",2,1
+16,"ALCA16","Pygmy Swiftlet",1,1
+17,"ALCA17","Buff-eared Brown Dove",2,1
+17,"ALCA17","Collared Kingfisher",3,1
+17,"ALCA17","Everett's White-eye",1,1
+17,"ALCA17","Glossy Swiftlet",2,1
+17,"ALCA17","Philippine Bulbul",1,1
+17,"ALCA17","Philippine Cuckoo Dove",1,1
+17,"ALCA17","Pygmy Swiftlet",1,1
+17,"ALCA17","Red-keeled Flowerpecker",1,1
+17,"ALCA17","Tawny Grassbird",1,1
+18,"ALCA18","Common Moorhen",1,1
+18,"ALCA18","Glossy Swiftlet",10,1
+18,"ALCA18","Olive-backed Sunbird",1,1
+18,"ALCA18","Philippine Pied Fantail",1,1
+18,"ALCA18","Pygmy Swiftlet",4,1
+19,"ALCA19","Everett's White-eye",1,1
+19,"ALCA19","Glossy Swiftlet",1,1
+19,"ALCA19","Philippine Pied Fantail",2,1
+20,"ALCA20","Eurasian Tree Sparrow",1,1
+20,"ALCA20","Pygmy Swiftlet",4,1
+20,"ALCA20","White-breasted Woodswallow",3,1
+21,"ALCA21","Asian Glossy Starling",6,1
+21,"ALCA21","Glossy Swiftlet",2,1
+22,"ALCA22","Coppersmith Barbet",1,1
+22,"ALCA22","Glossy Swiftlet",1,1
+22,"ALCA22","Pygmy Swiftlet",3,1
+22,"ALCA22","Red Junglefowl",1,1
+22,"ALCA22","Tawny Grassbird",1,1
+23,"ALCA23","Colasisi",2,1
+23,"ALCA23","Coppersmith Barbet",2,1
+23,"ALCA23","Glossy Swiftlet",2,1
+23,"ALCA23","Philippine Bulbul",3,1
+23,"ALCA23","Philippine Coucal",1,1
+23,"ALCA23","Pygmy Swiftlet",1,1
+23,"ALCA23","Red-keeled Flowerpecker",1,1
+24,"ALCA24","Black-chinned Fruit Dove",1,1
+24,"ALCA24","Brown Shrike",1,1
+24,"ALCA24","Buff-eared Brown Dove",6,1
+24,"ALCA24","Collared Kingfisher",3,1
+24,"ALCA24","Coppersmith Barbet",2,1
+24,"ALCA24","Glossy Swiftlet",3,1
+24,"ALCA24","Philippine Bulbul",1,1
+24,"ALCA24","Philippine Coucal",2,1
+24,"ALCA24","Philippine Pied Triller",1,1
+24,"ALCA24","Tawny Grassbird",2,1
+24,"ALCA24","White-vented Whistler",1,1
+25,"ALCA25","Black-chinned Fruit Dove",1,1
+25,"ALCA25","Brahminy Kite",1,1
+25,"ALCA25","Buff-eared Brown Dove",2,1
+25,"ALCA25","Collared Kingfisher",1,1
+25,"ALCA25","Coppersmith Barbet",2,1
+25,"ALCA25","Everett's White-eye",2,1
+25,"ALCA25","Glossy Swiftlet",1,1
+25,"ALCA25","Olive-backed Sunbird",1,1
+25,"ALCA25","Philippine Woodpecker",1,1
+25,"ALCA25","Pygmy Swiftlet",2,1
+25,"ALCA25","Zebra Dove",1,1
+26,"ALCA26","Black-chinned Fruit Dove",1,1
+26,"ALCA26","Buff-eared Brown Dove",3,1
+26,"ALCA26","Colasisi",1,1
+26,"ALCA26","Collared Kingfisher",1,1
+26,"ALCA26","Coppersmith Barbet",2,1
+26,"ALCA26","Elegant Tit",1,1
+26,"ALCA26","Everett's White-eye",1,1
+26,"ALCA26","Philippine Bulbul",1,1
+26,"ALCA26","Pygmy Swiftlet",9,1
+26,"ALCA26","White-vented Whistler",1,1
+27,"ALCA27","Balicassiao",1,1
+27,"ALCA27","Black Shama",1,1
+27,"ALCA27","Buff-eared Brown Dove",3,1
+27,"ALCA27","Coppersmith Barbet",1,1
+27,"ALCA27","Everett's White-eye",1,1
+27,"ALCA27","Glossy Swiftlet",2,1
+27,"ALCA27","Mangrove Blue Flycatcher",2,1
+27,"ALCA27","Philippine Pied Fantail",1,1
+27,"ALCA27","Philippine Pied Triller",1,1
+27,"ALCA27","Red Junglefowl",1,1
+27,"ALCA27","Slaty-legged Crake",3,1
+27,"ALCA27","Tawny Grassbird",1,1
+27,"ALCA27","White-vented Whistler",1,1
+27,"ALCA27","Zebra Dove",1,1
+28,"ALCA28","Balicassiao",2,1
+28,"ALCA28","Buff-eared Brown Dove",2,1
+28,"ALCA28","Collared Kingfisher",2,1
+28,"ALCA28","Coppersmith Barbet",1,1
+28,"ALCA28","Glossy Swiftlet",4,1
+28,"ALCA28","Philippine Bulbul",3,1
+28,"ALCA28","Philippine Coucal",1,1
+28,"ALCA28","Philippine Pied Fantail",1,1
+28,"ALCA28","Philippine Pied Triller",2,1
+28,"ALCA28","White-vented Whistler",1,1
+29,"ALCA29","Asian Glossy Starling",18,1
+29,"ALCA29","Black-chinned Fruit Dove",1,1
+29,"ALCA29","Buff-eared Brown Dove",3,1
+29,"ALCA29","Colasisi",2,1
+29,"ALCA29","Collared Kingfisher",2,1
+29,"ALCA29","Coppersmith Barbet",1,1
+29,"ALCA29","Mangrove Blue Flycatcher",1,1
+29,"ALCA29","Philippine Pied Fantail",1,1
+30,"ALCA30","Buff-eared Brown Dove",2,1
+30,"ALCA30","Cebu Hawk Owl",1,1
+30,"ALCA30","Collared Kingfisher",1,1
+30,"ALCA30","Coppersmith Barbet",3,1
+30,"ALCA30","Glossy Swiftlet",3,1
+30,"ALCA30","Philippine Bulbul",4,1
+30,"ALCA30","Philippine Pied Triller",5,1
+30,"ALCA30","Tawny Grassbird",1,1
+30,"ALCA30","Western Hooded Pitta",2,1
+31,"ALCA31","Black Shama",4,1
+31,"ALCA31","Black-chinned Fruit Dove",2,1
+31,"ALCA31","Buff-eared Brown Dove",4,1
+31,"ALCA31","Citrine Canary",1,1
+31,"ALCA31","Colasisi",2,1
+31,"ALCA31","Coppersmith Barbet",3,1
+31,"ALCA31","Crimson Sunbird",1,1
+31,"ALCA31","Everett's White-eye",2,1
+31,"ALCA31","Olive-backed Sunbird",1,1
+31,"ALCA31","Philippine Bulbul",1,1
+31,"ALCA31","Philippine Pied Triller",3,1
+32,"ALCA32","Black Shama",2,1
+32,"ALCA32","Black-chinned Fruit Dove",2,1
+32,"ALCA32","Coppersmith Barbet",1,1
+32,"ALCA32","Crimson Sunbird",1,1
+32,"ALCA32","Philippine Bulbul",1,1
+32,"ALCA32","Philippine Pied Triller",1,1
+32,"ALCA32","Pygmy Swiftlet",6,1
+32,"ALCA32","Western Hooded Pitta",2,1
+32,"ALCA32","White-vented Whistler",1,1
+33,"ALCA33","Barred Rail",4,1
+33,"ALCA33","Buff-eared Brown Dove",1,1
+33,"ALCA33","Chestnut Munia",6,1
+33,"ALCA33","Collared Kingfisher",1,1
+33,"ALCA33","Coppersmith Barbet",2,1
+33,"ALCA33","Everett's White-eye",1,1
+33,"ALCA33","Philippine Bulbul",3,1
+33,"ALCA33","Philippine Pied Fantail",1,1
+33,"ALCA33","Philippine Pied Triller",1,1
+33,"ALCA33","Pygmy Swiftlet",5,1
+33,"ALCA33","Tawny Grassbird",2,1
+34,"ALCA34","Black Shama",1,1
+34,"ALCA34","Buff-eared Brown Dove",2,1
+34,"ALCA34","Collared Kingfisher",3,1
+34,"ALCA34","Coppersmith Barbet",1,1
+34,"ALCA34","Glossy Swiftlet",1,1
+34,"ALCA34","Philippine Bulbul",3,1
+34,"ALCA34","Pink-bellied Imperial Pigeon",2,1
+34,"ALCA34","Pygmy Swiftlet",3,1
+34,"ALCA34","Tawny Grassbird",3,1
+34,"ALCA34","Western Hooded Pitta",2,1
+35,"ALCA35","Black-chinned Fruit Dove",1,1
+35,"ALCA35","Buff-eared Brown Dove",1,1
+35,"ALCA35","Crimson Sunbird",1,1
+35,"ALCA35","Everett's White-eye",1,1
+35,"ALCA35","Glossy Swiftlet",1,1
+35,"ALCA35","Philippine Cuckoo Dove",1,1
+35,"ALCA35","Philippine Spinetail",1,1
+35,"ALCA35","Pygmy Swiftlet",6,1
+35,"ALCA35","Red-keeled Flowerpecker",1,1
+35,"ALCA35","Tawny Grassbird",3,1
+36,"ALCA36","Black Shama",2,1
+36,"ALCA36","Black-chinned Fruit Dove",2,1
+36,"ALCA36","Buff-eared Brown Dove",2,1
+36,"ALCA36","Collared Kingfisher",3,1
+36,"ALCA36","Coppersmith Barbet",1,1
+36,"ALCA36","Mangrove Blue Flycatcher",1,1
+36,"ALCA36","Philippine Bulbul",4,1
+36,"ALCA36","Philippine Coucal",1,1
+36,"ALCA36","Pygmy Swiftlet",3,1
+36,"ALCA36","Tawny Grassbird",1,1
+36,"ALCA36","White-breasted Woodswallow",1,1
+37,"ALCA37","Asian Glossy Starling",10,1
+37,"ALCA37","Black-chinned Fruit Dove",1,1
+37,"ALCA37","Buff-eared Brown Dove",2,1
+37,"ALCA37","Collared Kingfisher",3,1
+37,"ALCA37","Coppersmith Barbet",1,1
+37,"ALCA37","Glossy Swiftlet",4,1
+37,"ALCA37","Mangrove Blue Flycatcher",1,1
+37,"ALCA37","Olive-backed Sunbird",2,1
+37,"ALCA37","Philippine Bulbul",3,1
+37,"ALCA37","Philippine Jungle Crow",1,1
+37,"ALCA37","Philippine Pied Fantail",1,1
+37,"ALCA37","Tawny Grassbird",2,1
+37,"ALCA37","Western Hooded Pitta",2,1
+37,"ALCA37","White-vented Whistler",1,1
+38,"ALCA38","Black Shama",1,1
+38,"ALCA38","Black-chinned Fruit Dove",3,1
+38,"ALCA38","Collared Kingfisher",3,1
+38,"ALCA38","Coppersmith Barbet",1,1
+38,"ALCA38","Elegant Tit",1,1
+38,"ALCA38","Olive-backed Sunbird",1,1
+38,"ALCA38","Philippine Bulbul",2,1
+38,"ALCA38","Philippine Coucal",1,1
+38,"ALCA38","Philippine Kingfisher",1,1
+38,"ALCA38","Pygmy Swiftlet",6,1
+38,"ALCA38","Red Junglefowl",1,1
+38,"ALCA38","Tawny Grassbird",1,1
+39,"ALCA39","Buff-eared Brown Dove",1,1
+39,"ALCA39","Collared Kingfisher",2,1
+39,"ALCA39","Coppersmith Barbet",1,1
+39,"ALCA39","Glossy Swiftlet",3,1
+39,"ALCA39","Philippine Coucal",1,1
+39,"ALCA39","Philippine Pied Triller",1,1
+39,"ALCA39","Pygmy Swiftlet",1,1
+39,"ALCA39","Striated Grassbird",1,1
+39,"ALCA39","Tawny Grassbird",3,1
+40,"ALCA40","Balicassiao",1,1
+40,"ALCA40","Black Shama",3,1
+40,"ALCA40","Buff-eared Brown Dove",3,1
+40,"ALCA40","Collared Kingfisher",1,1
+40,"ALCA40","Coppersmith Barbet",1,1
+40,"ALCA40","Glossy Swiftlet",1,1
+40,"ALCA40","Mangrove Blue Flycatcher",1,1
+40,"ALCA40","Philippine Bulbul",3,1
+40,"ALCA40","Philippine Coucal",1,1
+40,"ALCA40","Philippine Jungle Crow",2,1
+40,"ALCA40","Western Hooded Pitta",1,1
+41,"ALCA41","Buff-eared Brown Dove",4,1
+41,"ALCA41","Collared Kingfisher",3,1
+41,"ALCA41","Coppersmith Barbet",1,1
+41,"ALCA41","Crimson Sunbird",1,1
+41,"ALCA41","Glossy Swiftlet",1,1
+41,"ALCA41","Mangrove Blue Flycatcher",1,1
+41,"ALCA41","Olive-backed Sunbird",1,1
+41,"ALCA41","Philippine Bulbul",1,1
+41,"ALCA41","Pygmy Swiftlet",1,1
+41,"ALCA41","Red Junglefowl",1,1
+41,"ALCA41","Red-keeled Flowerpecker",1,1
+41,"ALCA41","White-vented Whistler",1,1
+42,"ALCA42","Buff-eared Brown Dove",1,1
+42,"ALCA42","Bushchat",1,1
+42,"ALCA42","Collared Kingfisher",3,1
+42,"ALCA42","Everett's White-eye",1,1
+42,"ALCA42","Glossy Swiftlet",2,1
+42,"ALCA42","Philippine Bulbul",1,1
+42,"ALCA42","Philippine Pied Fantail",1,1
+42,"ALCA42","Striated Grassbird",1,1
+42,"ALCA42","Tawny Grassbird",2,1
+42,"ALCA42","White-vented Whistler",3,1
+43,"ALCA43","Buff-eared Brown Dove",3,1
+43,"ALCA43","Collared Kingfisher",7,1
+43,"ALCA43","Coppersmith Barbet",1,1
+43,"ALCA43","Mangrove Blue Flycatcher",1,1
+43,"ALCA43","Philippine Bulbul",1,1
+43,"ALCA43","Philippine Coucal",1,1
+43,"ALCA43","Philippine Pied Triller",1,1
+43,"ALCA43","Pygmy Swiftlet",2,1
+43,"ALCA43","Tawny Grassbird",1,1
+43,"ALCA43","White-vented Whistler",1,1
+44,"ALCA44","Buff-eared Brown Dove",1,1
+44,"ALCA44","Collared Kingfisher",2,1
+44,"ALCA44","Coppersmith Barbet",2,1
+44,"ALCA44","Everett's White-eye",3,1
+44,"ALCA44","Olive-backed Sunbird",2,1
+44,"ALCA44","Pygmy Swiftlet",3,1
+44,"ALCA44","Tawny Grassbird",1,1
+45,"ALCA45","Buff-eared Brown Dove",2,1
+45,"ALCA45","Chestnut Munia",7,1
+45,"ALCA45","Collared Kingfisher",1,1
+45,"ALCA45","Coppersmith Barbet",1,1
+45,"ALCA45","Pygmy Swiftlet",8,1
+45,"ALCA45","Tawny Grassbird",1,1
+46,"ALCA46","Buff-eared Brown Dove",1,1
+46,"ALCA46","Coppersmith Barbet",1,1
+46,"ALCA46","Eurasian Tree Sparrow",2,1
+46,"ALCA46","Everett's White-eye",7,1
+46,"ALCA46","Philippine Pied Fantail",1,1
+46,"ALCA46","Pygmy Swiftlet",2,1
+46,"ALCA46","Red-keeled Flowerpecker",1,1
+46,"ALCA46","Tawny Grassbird",2,1
+47,"ALCA47","Buff-eared Brown Dove",1,1
+47,"ALCA47","Collared Kingfisher",2,1
+47,"ALCA47","Coppersmith Barbet",2,1
+47,"ALCA47","Everett's White-eye",1,1
+47,"ALCA47","Philippine Bulbul",1,1
+47,"ALCA47","Pygmy Swiftlet",1,1
+47,"ALCA47","Tawny Grassbird",1,1
+47,"ALCA47","White-vented Whistler",1,1
+48,"ALCA48","Collared Kingfisher",1,1
+48,"ALCA48","Eurasian Tree Sparrow",1,1
+48,"ALCA48","Everett's White-eye",2,1
+48,"ALCA48","Swiftlet",11,1
+48,"ALCA48","Tawny Grassbird",1,1
+49,"ALCA49","Collared Kingfisher",5,1
+49,"ALCA49","Eurasian Tree Sparrow",3,1
+49,"ALCA49","Everett's White-eye",1,1
+49,"ALCA49","Olive-backed Sunbird",1,1
+49,"ALCA49","Philippine Bulbul",1,1
+49,"ALCA49","Swiftlet",1,1
+50,"ALCA50","Asian Glossy Starling",1,1
+50,"ALCA50","Barred Rail",1,1
+50,"ALCA50","Brown Shrike",3,1
+50,"ALCA50","Collared Kingfisher",2,1
+50,"ALCA50","Olive-backed Sunbird",1,1
+50,"ALCA50","Philippine Pied Fantail",1,1
+50,"ALCA50","Swiftlet",4,1
+50,"ALCA50","Tawny Grassbird",2,1
+51,"ALCA51","Asian Glossy Starling",14,1
+51,"ALCA51","Collared Kingfisher",3,1
+51,"ALCA51","Eurasian Tree Sparrow",6,1
+51,"ALCA51","Olive-backed Sunbird",2,1
+51,"ALCA51","Philippine Pied Fantail",1,1
+51,"ALCA51","Pygmy Swiftlet",6,1
+52,"ALCA52","Buff-eared Brown Dove",4,1
+52,"ALCA52","Coleto",1,1
+52,"ALCA52","Collared Kingfisher",3,1
+52,"ALCA52","Olive-backed Sunbird",2,1
+52,"ALCA52","Philippine Bulbul",1,1
+52,"ALCA52","Philippine Oriole",1,1
+52,"ALCA52","Pygmy Swiftlet",1,1
