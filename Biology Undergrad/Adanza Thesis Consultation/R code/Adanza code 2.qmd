@@ -187,11 +187,16 @@ print(cpue_data)
 
 ```{r}
 #=========================================
-# Descriptive on Functinal Traits
+# Descriptive on Functional Traits
 #=========================================
 
 
+ft_data <- read.csv("functionaltrait.csv")
 
+ft_data <- ft_data |> 
+  mutate(across(where(is.character), as.factor))
+
+print(ft_data)
 
 ```
 
