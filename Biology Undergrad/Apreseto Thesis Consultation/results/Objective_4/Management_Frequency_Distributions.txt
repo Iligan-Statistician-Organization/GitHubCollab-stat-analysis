@@ -1,0 +1,24 @@
+
+Ace Furry   Acefury  Clearout  Fineseed      Fury   Manager Megatonic     Mower       N/A 
+        1         9         1         1         1         1         2         1         5 
+     None     Shine   Simodes     Slash   Supreme Thickburn  Tickweed 
+        1         5         1        16         1         2         4 
+
+ Monthly      N/A Seasonal   Weekly 
+      15        2       26        9 
+
+    High      Low Moderate     None 
+       3       15       32        2 
+
+    Acacia    Agrimix      Alika    Benevia   Brofreya   Bushwack      Exalt   Finesave    Folicur 
+         1          1          2          1          2          1          1          2          1 
+   Formula       Gold    Insipio     Lanate     Magnum    Manager  Megatonic Megatonic, Megatronic 
+         1          1          1          1          1          1          9          1          1 
+     Mixed        N/A     Powder   Silitron    Simodes    Simodis   Tickweed 
+         2         10          1          1          4          4          1 
+
+Moderate  Monthly      N/A Seasonal   Weekly 
+       1        9        8        6       28 
+
+    High      Low Moderate      N/a      N/A 
+       7       12       25        1        7 

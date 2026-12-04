@@ -1,0 +1,40 @@
+
+	Spearman's rank correlation rho
+
+data:  farm_data$Farm_Size and farm_data$Shannon
+S = 27378, p-value = 0.2319
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+       rho 
+-0.1687081 
+
+
+	Spearman's rank correlation rho
+
+data:  farm_data$Farm_Size and farm_data$Relative_Abundance
+S = 28492, p-value = 0.1236
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+       rho 
+-0.2162354 
+
+
+	Spearman's rank correlation rho
+
+data:  farm_data$Forest_Distance and farm_data$Shannon
+S = 31909, p-value = 0.008338
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+       rho 
+-0.3621271 
+
+
+	Spearman's rank correlation rho
+
+data:  farm_data$Forest_Distance and farm_data$Relative_Abundance
+S = 30542, p-value = 0.02859
+alternative hypothesis: true rho is not equal to 0
+sample estimates:
+       rho 
+-0.3037445 
+

@@ -1,0 +1,5 @@
+"Farm_Characteristic","Response_Variable","N","Spearman_Rho","P_Value"
+"Farm Size","Shannon Diversity",52,-0.168708107837181,0.231856394434467
+"Farm Size","Relative Abundance",52,-0.216235411528436,0.123640790217828
+"Forest Distance","Shannon Diversity",52,-0.362127084157022,0.00833833327296621
+"Forest Distance","Relative Abundance",52,-0.303744499605934,0.0285898917699117
