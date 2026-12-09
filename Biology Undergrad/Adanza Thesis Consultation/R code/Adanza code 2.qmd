@@ -4,19 +4,19 @@ format: pdf
 editor: visual
 ---
 
+# Libraries
 ```{r}
 library(dplyr)
+library(ggplot2)
+library(tidyr)
 library(flextable)
+library(FD)
+library(fundiversity)
 ```
 
-
-
-
-
 # Objective 1
+
 Determine the baseline species composition & functional trait profiles of bats across the different habitats in Alcoy
-
-
 
 ```{r}
 #=============================
@@ -113,32 +113,95 @@ ft
 
 
 
+```{r}
+#=========================================
+# Heatmap using abundance data frame
+#=========================================
+
+heatmap_data <- occ_data |> mutate(Total_bats_per_habitat = NULL)
+
+names(heatmap_data)[1] <- "Habitat"
+
+
+heatmap_data <- heatmap_data |>
+  pivot_longer(
+    cols = -Habitat,
+    names_to = "Species",
+    values_to = "Abundance"
+  )
+
+ggplot(heatmap_data,
+       aes(x = Species, y = Habitat, fill = Abundance)) +
+  geom_tile(color = "white", linewidth = 0.5) +
+  geom_text(aes(label = Abundance), size = 3.5) +
+  scale_fill_distiller(palette = "YlOrRd", direction = 1) +
+  labs(
+    x = "Bat Species",
+    y = "Habitat Type",
+    fill = "Abundance"
+  ) +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(
+      angle = 45,
+      hjust = 1,
+      face = "italic"
+    ),
+    panel.grid = element_blank()
+  )
+```
 
 
 
+```{r}
+#=========================================
+# Catch Per Unit Effort(CPUE)
+#=========================================
+
+sampling_data <- read.csv("samplingeffort.csv")
+
+sampling_data <- sampling_data |> 
+  mutate(Habitat_Type = as.factor(Habitat_Type),
+         Total_effort = rowSums(pick(where(is.integer)))
+         )
+
+cpue_data <- occ_data |> 
+  left_join(sampling_data |> 
+              select(Habitat_Type, Total_effort),
+            by = c("HABITAT.TYPES" = "Habitat_Type")
+            )
+
+
+cpue_data <- cpue_data |>
+  mutate(
+    across(all_of(species), ~ .x / Total_effort),
+    Total_CPUE = Total_bats_per_habitat / Total_effort
+  ) |>
+  select(
+    HABITAT.TYPES,
+    all_of(species),
+    Total_CPUE
+  )
+
+print(cpue_data)
+```
 
 
 
+```{r}
+#=========================================
+# Descriptive on Functional Traits
+#=========================================
 
 
+ft_data <- read.csv("functionaltrait.csv")
 
+ft_data <- ft_data |> 
+  mutate(across(where(is.character), as.factor))
 
+print(ft_data)
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+```
 
 
 
@@ -166,19 +229,208 @@ ft
 
 
 # Objective 2
+
 Quantify and compare bat functional diversity indices (Functional Richness, evenness, divergence) among the different habitats
+
+
+
+```{r}
+# abundance_data <- occ_data |> mutate(HABITAT.TYPES = NULL ,Total_bats_per_habitat = NULL)
+# 
+# trait_data <- ft_data |> 
+#   mutate(
+#     Species = replace_values(Species, from = c("Haplonycteris_fischeri","Nyctimene_rabori","Cynopterus_luzoniensis","Ptenochirus_jagorii","Rousettus_amplexicaudatus","Pteropus_pumilus","Macroglossus_minimus","Eonycteris_spelaea","Harpyionycteris_whiteheadi","Rhinolophus_virgo","Rhinolophus_arcuatus_small","Rhinolophus_arcuatus_large","Hipposideros_obscurus"),
+#                              to = c("HF","NR","CL","PJ","RA","PP","MM","ES","HW","RV","RAS","RAL","HO"))
+#   )
+
+
+# Cleaning and Organizing the data for FD package
+
+abundance_data <- read.csv("Objective1.csv")
+
+# Assign habitat names as row names
+rownames(abundance_data) <- abundance_data$HABITAT.TYPES
+
+# Remove habitat column
+abundance_data$HABITAT.TYPES <- NULL
+
+# Replace underscores with periods in species names
+colnames(abundance_data) <- gsub(
+  "_", ".", colnames(abundance_data)
+)
+
+# Convert to matrix
+abundance_data <- as.matrix(abundance_data)
+
+#---------------------------------------------------------------------
+
+
+
+trait_data <- read.csv("functionaltrait.csv")
+
+# Assign species names as row names
+rownames(trait_data) <- trait_data$Species
+
+# Remove Species column
+trait_data$Species <- NULL
+
+# Convert categorical traits to factors
+trait_data <- trait_data |>
+  mutate(across(
+    where(is.character),
+    ~ as.factor(trimws(.x))
+  ))
+
+#--------------------------------------------------------------------
+
+trait_data <- trait_data[
+  colnames(abundance_data),
+  ,
+  drop = FALSE
+]
+
+FD_results <- FD::dbFD(
+  x = trait_data,
+  a = abundance_data,
+  w.abun = TRUE,
+  corr = "lingoes",
+  m = 2,
+  stand.FRic = TRUE,
+  calc.FRic = TRUE,
+  calc.FDiv = TRUE,
+  calc.CWM = FALSE,
+  messages = TRUE
+)
+
+
+FD_table <- data.frame(
+  Habitat = rownames(abundance_data),
+  Species_Richness = FD_results$nbsp,
+  FRic = FD_results$FRic,
+  FEve = FD_results$FEve,
+  FDiv = FD_results$FDiv,
+  row.names = NULL
+)
+
+print(FD_table)
+
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
 
 # Objective 3
+
 Characterize and Compare local habitat structure variables across the study sites
+
+
+
+```{r}
+habitat_data <- read.csv("Objective3.csv")
+habitat_data$HABITAT_TYPE <- as.factor(habitat_data$HABITAT_TYPE)
+habitat_data$NET_NO <- as.factor(habitat_data$NET_NO)
+
+
+
+
+
+
+
+
+
+
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
 
 
 # Objective 4
+
 Determine the relationship between local habitat structure variables and bat functional diversity indices across study sites
-
-
