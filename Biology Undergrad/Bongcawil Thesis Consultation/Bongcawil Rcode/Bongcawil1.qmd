@@ -1,26 +1,139 @@
 ---
-title: "Untitled"
+title: "Bongcawil Paper"
 format: pdf
 editor: visual
 ---
 
-## Quarto
 
-Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
+Objectives
+To characterize the reptile assemblage, diversity and distribution across different habitat types in Nug-as Limestone Forest and its immediate vicinity and to determine the relationships of reptile abundance with selected environmental variables.
 
-## Running Code
 
-When you click the **Render** button a document will be generated that includes both content and the output of embedded code. You can embed code like this:
-
+## Libraries
 ```{r}
-1 + 1
+library(dplyr)
+library(readxl)
+        
+#data
+s1_colnames <- c("Specimen.Code","Species", "Coordinates", "Sex","SVL", "Weight", "Tympanum", "Forelimb", "Hindlimb", "Tail", "Eye.Dist", "Nose.Diameter", "Nose.Eye.Dist", "T.1", "T.2", "T.3", "T.4", "T.5", "Head.width", "Eye.Distance")
+s1_coltypes <- c("numeric", "text", "text", "text", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric")
+sheet1 <- read_excel("Bongcawil_THESIS.xlsx", sheet = "Species Count", range = "A3:T46", col_names = s1_colnames, col_types = s1_coltypes, na = "—")
+
+
+
 ```
 
-You can add options to executable code like this
+
+
+
+
+## 1. Identify and characterize the reptile assemblage occurring across the different habitat types in Nug-as Limestone Forest and its immediate vicinity;
+
 
 ```{r}
-#| echo: false
-2 * 2
+reptile <- read.csv("Book1.csv")
+reptile$Species <- as.factor(reptile$Species)
+reptile$Sex <- as.factor(reptile$Sex)
+reptile$Hindlimb.Length <- as.numeric(reptile$Hindlimb.Length)
+reptile$Head.Width <- as.numeric(reptile$Head.Width)
+
+
+
+## identify how many individuals per species
+reptile |> group_by(Species) |> summarise(
+  n = n()
+)
+
+
+
+
+
+reptile |> group_by(Species) |> mutate(Ave.SVL = mean(SVL))
+
+
+
+
+
+
+
+
+
+
+
+
+
+print(reptile)
+
+
+
+
+
+
+
+
 ```
 
-The `echo: false` option disables the printing of code (only output is displayed).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## 2. Determine and compare reptile abundance, species richness, diversity, and evenness among the different habitat types
+
+## 3. Determine the distribution and occurrence patterns of reptile species across the different habitat types
+
+## 4. Determine the relationships between reptile abundance and selected environmental variables across the different habitat types.
+
+
+
+
+
+
+
+
+
+
+
+

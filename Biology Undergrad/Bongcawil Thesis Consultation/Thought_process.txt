@@ -1,0 +1,15 @@
+Obj 1. Identify and characterize the reptile assemblage occurring across the different habitat types in Nug-as Limestone Forest and its immediate vicinity;
+
+- resolve first the N/A's
+- how many species, male and females, averages of measurement
+(tho i dont know how many individuals caught per species)
+(check if total number of species are the same in her worksheet 4)
+
+- i must somehow match the species on where it was captured
+
+= Identification ; What reptile species were recorded in the study area ; Species inventory
+= Characterization ; What constitutes the reptile assemblage? ; Species composition and relative abundance
+= Characterization ; Which species dominate the assemblage? ; Rank-abundance analysis
+= Characterization ; Was the sampling sufficient to document the assemblage? ; Species accumulation curve
+= Characterization ; How similar or dissimilar are the assemblages across habitats? ; Bray–Curtis dissimilarity
+= Characterization ; Are there recognizable patterns in assemblage composition? ; NMDS ordination
