@@ -14,6 +14,7 @@ To characterize the reptile assemblage, diversity and distribution across differ
 library(dplyr)
 library(tidyr)
 library(readxl)
+library(ggplot2)
         
 #data
 # Species Count Species
@@ -21,7 +22,7 @@ library(readxl)
 s1_colnames <- c("Specimen.Code","Species", "Coordinates", "Sex","SVL", "Weight", "Tympanum", "Forelimb", "Hindlimb", "Tail", "Eye.Dist", "Nose.Diameter", "Nose.Eye.Dist", "T.1", "T.2", "T.3", "T.4", "T.5", "Head.width", "Eye.Distance")
 s1_coltypes <- c("numeric", "text", "text", "text", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric")
 
-sheet1 <- read_excel("Bongcawil_THESIS.xlsx", sheet = "Species Count", range = "A3:T46", col_names = s1_colnames, col_types = s1_coltypes, na = "—")
+sheet1 <- read_excel("Bongcawil_THESIS.xlsx", sheet = "Species Count", range = "A3:T46", col_names = s1_colnames, col_types = s1_coltypes, na = c("", "—", "-", "N/A"))
 
 sheet1 <- sheet1 |> 
   mutate(
@@ -69,10 +70,10 @@ sheet4 <- read_excel("Bongcawil_THESIS.xlsx", sheet = "Species by Transect", ran
 # Relative Abundance
 #================================================================================================================================
 
-s5_colnames <- c("species", "early.secondary.forest", "secondary.mature.forest", "agroforest", "plantation.forest", "roadside")
+s5_colnames <- c("species", "esf", "smf", "a", "pf", "r")
 
 
-sheet5 <- read_excel("Bongcawil_THESIS.xlsx", sheet = "Relative Abundance", range = "A13:F27", col_names = s5_colnames)
+sheet5 <- read_excel("Bongcawil_THESIS.xlsx", sheet = "Relative Abundance", range = "A13:F26", col_names = s5_colnames)
 #================================================================================================================================
 
 # KW-Diversity Metrics
@@ -131,55 +132,85 @@ sheet10 <- read_excel("Bongcawil_THESIS.xlsx", sheet = "Chi-square test of indep
 
 
 ```{r}
-reptile <- read.csv("Book1.csv")
-reptile$Species <- as.factor(reptile$Species)
-reptile$Sex <- as.factor(reptile$Sex)
-reptile$Hindlimb.Length <- as.numeric(reptile$Hindlimb.Length)
-reptile$Head.Width <- as.numeric(reptile$Head.Width)
+
+composition <- sheet5 |> 
+  mutate(
+    across(esf:r, ~replace_na(.x,0))
+  ) |> 
+  mutate(
+    Total = rowSums(across(esf:r), na.rm = TRUE),
+    RA = round(Total / sum(Total)*100, 2)
+  ) |> 
+  arrange(desc(Total))
 
 
-
-## identify how many individuals per species
-reptile |> group_by(Species) |> summarise(
-  n = n()
-)
-
-
-
-
-
-reptile |> group_by(Species) |> mutate(Ave.SVL = mean(SVL))
-
-
-
-
-
-
-
-
-
-
-
-
-
-print(reptile)
-
-
-
-
-
-
-
-
+ggplot(composition,
+       aes(x = reorder(species, RA), y = RA)) +
+  geom_col(fill = "forestgreen") + 
+  coord_flip() +
+  labs(
+    title = "Species Relative Abundance",
+    x = "Reptile Species",
+    y = "Relative Abundance"
+  )
 ```
 
 
 
 
 
+```{r}
+comp.long <- composition |> 
+  pivot_longer(
+    cols = esf:r,
+    names_to = "Habitat",
+    values_to = "Abundance"
+  )
+
+habitat.RA <- comp.long |> 
+  group_by(Habitat) |> 
+  mutate(
+    RA.per.habitat = Abundance/sum(Abundance)*100
+  ) |> 
+  ungroup()
+
+
+ggplot(habitat.RA,
+       aes(x = Habitat, y = RA.per.habitat, fill = species)) +
+  geom_col() +
+  labs(
+    title = "Species Relative Abundance per Habitat Types",
+    x = "Habitat Types",
+    y = "Relative Abundance (%)",
+    fill = "Species"
+  ) +
+  theme_classic()
+```
 
 
 
+```{r}
+# characterizing
+
+
+
+var.traits <- c(
+  "SVL", "Weight", "Forelimb",
+  "Hindlimb", "Tail", "Head.width"
+)
+
+traits.summary <- sheet1 |> 
+  group_by(Species) |> 
+  summarise(
+    n = n(),
+    across(SVL, Weight, Forelimb, Hindlimb, Tail, Head.width)
+  )
+
+
+
+
+traits.summary
+```
 
 
 
