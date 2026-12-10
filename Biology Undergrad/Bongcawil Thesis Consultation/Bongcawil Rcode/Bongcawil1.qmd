@@ -12,6 +12,7 @@ To characterize the reptile assemblage, diversity and distribution across differ
 ## Libraries
 ```{r}
 library(dplyr)
+library(tidyr)
 library(readxl)
         
 #data
@@ -33,56 +34,90 @@ sheet1 <- sheet1 |>
 
 # Habitat Assessment
 #================================================================================================================================
-s2_colnames <- c()
+s2_colnames <- c("transect.no", "grtp0", "grtp5", "grtp10", "habitat.type", "cctp0q1", "cctp0q2", "cctp0q3", "cctp0q4", "cctp0.mean", "cctp5q1", "cctp5q2", "cctp5q3", "cctp5q4", "cctp5.mean", "cctp10q1", "cctp10q2", "cctp10q3", "cctp10q4", "cctp10.mean", "attp0r1", "attp0r2", "attp0r3", "attp0.mean", "attp5r1", "attp5r2", "attp5r3", "attp5.mean", "attp10r1", "attp10r2", "attp10r3", "attp10.mean", "rhtp0r1", "rhtp0r2", "rhtp0r3", "rhtp0.mean", "rhtp5r1", "rhtp5r2", "rhtp5r3", "rhtp5.mean", "rhtp10r1", "rhtp10r2", "rhtp10r3", "rhtp10.mean", "sttp0r1", "sttp0r2", "sttp0r3", "sttp0.mean", "sttp5r1", "sttp5r2", "sttp5r3", "sttp5.mean" ,"sttp10r1", "sttp10r2", "sttp10r3", "sttp10.mean", "sphtp0r1", "sphtp0r2", "sphtp0r3", "sphtp0.mean", "sphtp5r1", "sphtp5r2", "sphtp5r3", "sphtp5.mean", "sphtp10r1", "sphtp10r2", "sphtp10r3", "sphtp10.mean")
 
 
-sheet2 <- read_excel("Bongcawil_THESIS.xlsx", sheet = "Habitat Assessment", range = "A3:BP46", col_names = TRUE)
+sheet2 <- read_excel("Bongcawil_THESIS.xlsx", sheet = "Habitat Assessment", range = "A4:BP46", col_names = s2_colnames)
 
-# print(sheet2)
+sheet2 <- sheet2 |> 
+  mutate(
+    transect.no = as.integer(transect.no),
+    habitat.type = as.factor(habitat.type)
+  )
 #================================================================================================================================
 
 # Habitat Description
 #================================================================================================================================
-sheet3 <- read_excel("Bongcawil_THESIS.xlsx", sheet = "Habitat Description")
+
+s3_colnames <- c("transect", "quadrant", "herb.cover", "shrub.cover", "woody.debris", "rock.cover", "bare.soil.cover", "domq1", "domq2", "domq3", "domq4", "dom.mean", "smdr1", "smdr2", "smdr3", "smd.mean", "smnr1", "smnr2", "smnr3", "smn.mean", "leaf.litter.cover", "lldq1", "lldq2", "lldq3", "lldq4", "lld.mean")
+
+sheet3 <- read_excel("Bongcawil_THESIS.xlsx", sheet = "Habitat Description", range = "A4:Z132", col_names = s3_colnames)
+
+sheet3 <- sheet3 |> 
+  fill(transect, .direction = "down") |> 
+  mutate(
+    transect = as.integer(transect),
+    quadrant = as.integer(quadrant)
+  )
 #================================================================================================================================
 
 # Species by Transect
 #================================================================================================================================
-
+sheet4 <- read_excel("Bongcawil_THESIS.xlsx", sheet = "Species by Transect", range = "A1:O44")
 #================================================================================================================================
 
 # Relative Abundance
 #================================================================================================================================
 
+s5_colnames <- c("species", "early.secondary.forest", "secondary.mature.forest", "agroforest", "plantation.forest", "roadside")
+
+
+sheet5 <- read_excel("Bongcawil_THESIS.xlsx", sheet = "Relative Abundance", range = "A13:F27", col_names = s5_colnames)
 #================================================================================================================================
 
 # KW-Diversity Metrics
 #================================================================================================================================
+s6_colnames <- c("transect", "habitat.type", "total.reptile.abundance", "species.richness", "shannon.weiner", "simpson.diversity", "pielou.evenness")
 
+
+sheet6 <- read_excel("Bongcawil_THESIS.xlsx", sheet = "KW-Diversity Metrics", range = "A13:G55", col_names = s6_colnames)
+
+
+sheet6 <- sheet6 |> 
+  mutate(
+    transect = as.factor(transect),
+    habitat.type = as.factor(habitat.type)
+  )
 #================================================================================================================================
 
 # KW-Environmental Metrics
 #================================================================================================================================
+s7_colnames <- c("transect", "habitat.type", "total.reptile.abundance", "species.richness", "shannon.weiner", "simpson.diversity", "pielou.evenness", "canopy.cover", "air.temp", "relative.humidity", "soil.temp", "soil.ph", "soil.m.day", "soil.m.night", "herb.cover", "shrub.cover", "woody.debris", "rock.cover", "bare.soil.cover", "humus.depth", "leaf.litter.cover", "leaf.litter.depth")
 
+sheet7 <- read_excel("Bongcawil_THESIS.xlsx", sheet = "KW-Environmental Metrics", range = "A13:V55", col_names = s7_colnames)
 #================================================================================================================================
 
 # Generalized Linear Model
 #================================================================================================================================
+s8_colnames <- c("transect", "habitat.type", "total.reptile.abundance", "canopy.cover", "air.temp", "relative.humidity", "soil.temp", "soil.ph", "soil.m.day", "soil.m.night", "herb.cover", "shrub.cover", "woody.debris", "rock.cover", "bare.soil.cover", "humus.depth", "leaf.litter.cover", "leaf.litter.depth")
 
+
+
+sheet8 <- read_excel("Bongcawil_THESIS.xlsx", sheet = "Generalized Linear Model", range = "A13:R55", col_names = s8_colnames)
 #================================================================================================================================
 
 # Spearmans Rank Correlation
 #================================================================================================================================
 
+
+
+sheet9 <- read_excel("Bongcawil_THESIS.xlsx", sheet = "Spearmans Rank Correlation", range = "A13:R55", col_names = s8_colnames)
 #================================================================================================================================
 
 # Chi-square test of Independence
 #================================================================================================================================
-
+sheet10 <- read_excel("Bongcawil_THESIS.xlsx", sheet = "Chi-square test of independence", range = "A11:P55")
 #================================================================================================================================
-
-
-
 
 
 
