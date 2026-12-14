@@ -48,7 +48,7 @@ Sampling sites
 	determined by summing the number of individuals recorded across all species within each transect
 
 $$
-N = \sum_{i=1}^{s}n_i
+N = \sum_{i=1}^{S}n_i
 $$
 
 
@@ -68,4 +68,18 @@ H' = - \sum_{i=1}^{s}p_i \ln p_i
 $$
 
 - Simpson's Diversity Index
+	was calculated using the form 1 − 𝐷 , which represents the probability that two randomly selected individuals from an assemblage belong to different species.
+
+$$
+1-D = 1-\sum_{i=1}^{S}p^2_i
+$$
+
+
+
 - Pielou's Evenness Index
+	used to determine how evenly individuals were distributed among the recorded reptile species
+
+
+$$
+J' = \frac{H'}{lnS}
+$$

@@ -189,27 +189,44 @@ ggplot(habitat.RA,
 
 
 
+
+
+
+
+
+
+## 2. Determine and compare reptile abundance, species richness, diversity, and evenness among the different habitat types
+
+
 ```{r}
-# characterizing
+#Total Reptile Abundance
 
 
-
-var.traits <- c(
-  "SVL", "Weight", "Forelimb",
-  "Hindlimb", "Tail", "Head.width"
-)
-
-traits.summary <- sheet1 |> 
-  group_by(Species) |> 
-  summarise(
-    n = n(),
-    across(SVL, Weight, Forelimb, Hindlimb, Tail, Head.width)
+tra.data = sheet4 |>
+  mutate(
+    TRANSECT = as.factor(TRANSECT),
+    TRA = rowSums(pick(-1), na.rm = TRUE)
   )
 
 
 
 
-traits.summary
+
+#Species Richness
+## for each transect
+tra.data <- tra.data |> 
+  mutate(
+    SR = rowSums(across(.cols = `C. annulatus`:`C. lineatus`) > 0, na.rm = TRUE)
+  )
+
+
+## for each habitat
+composition |> 
+  bind_rows(
+    summarise(Species.Richness = n_distinct())
+  )
+
+
 ```
 
 
@@ -251,7 +268,16 @@ traits.summary
 
 
 
-## 2. Determine and compare reptile abundance, species richness, diversity, and evenness among the different habitat types
+
+
+
+
+
+
+
+
+
+
 
 ## 3. Determine the distribution and occurrence patterns of reptile species across the different habitat types
 
