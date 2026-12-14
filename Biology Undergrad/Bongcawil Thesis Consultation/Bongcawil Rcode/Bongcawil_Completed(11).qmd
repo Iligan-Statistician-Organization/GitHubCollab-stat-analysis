@@ -1,0 +1,448 @@
+---
+title: "Bongcawil Paper"
+format: pdf
+editor: visual
+---
+
+Objectives To characterize the reptile assemblage, diversity and distribution across different habitat types in Nug-as Limestone Forest and its immediate vicinity and to determine the relationships of reptile abundance with selected environmental variables.
+
+## Libraries
+
+```{r}
+library(dplyr)
+library(tidyr)
+library(readxl)
+library(ggplot2)
+library(knitr)
+        
+#data
+# Species Count Species
+#================================================================================================================================
+s1_colnames <- c("Specimen.Code","Species", "Coordinates", "Sex","SVL", "Weight", "Tympanum", "Forelimb", "Hindlimb", "Tail", "Eye.Dist", "Nose.Diameter", "Nose.Eye.Dist", "T.1", "T.2", "T.3", "T.4", "T.5", "Head.width", "Eye.Distance")
+s1_coltypes <- c("numeric", "text", "text", "text", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric", "numeric")
+
+sheet1 <- read_excel("Bongcawil_THESIS.xlsx", sheet = "Species Count", range = "A3:T46", col_names = s1_colnames, col_types = s1_coltypes, na = c("", "—", "-", "N/A"))
+
+sheet1 <- sheet1 |> 
+  mutate(
+    Specimen.Code = as.integer(Specimen.Code),
+    Species = as.factor(Species),
+    Coordinates = as.factor(Coordinates),
+    Sex = as.factor(Sex),
+  )
+#================================================================================================================================
+
+# Habitat Assessment
+#================================================================================================================================
+s2_colnames <- c("transect.no", "grtp0", "grtp5", "grtp10", "habitat.type", "cctp0q1", "cctp0q2", "cctp0q3", "cctp0q4", "cctp0.mean", "cctp5q1", "cctp5q2", "cctp5q3", "cctp5q4", "cctp5.mean", "cctp10q1", "cctp10q2", "cctp10q3", "cctp10q4", "cctp10.mean", "attp0r1", "attp0r2", "attp0r3", "attp0.mean", "attp5r1", "attp5r2", "attp5r3", "attp5.mean", "attp10r1", "attp10r2", "attp10r3", "attp10.mean", "rhtp0r1", "rhtp0r2", "rhtp0r3", "rhtp0.mean", "rhtp5r1", "rhtp5r2", "rhtp5r3", "rhtp5.mean", "rhtp10r1", "rhtp10r2", "rhtp10r3", "rhtp10.mean", "sttp0r1", "sttp0r2", "sttp0r3", "sttp0.mean", "sttp5r1", "sttp5r2", "sttp5r3", "sttp5.mean" ,"sttp10r1", "sttp10r2", "sttp10r3", "sttp10.mean", "sphtp0r1", "sphtp0r2", "sphtp0r3", "sphtp0.mean", "sphtp5r1", "sphtp5r2", "sphtp5r3", "sphtp5.mean", "sphtp10r1", "sphtp10r2", "sphtp10r3", "sphtp10.mean")
+
+
+sheet2 <- read_excel("Bongcawil_THESIS.xlsx", sheet = "Habitat Assessment", range = "A4:BP46", col_names = s2_colnames)
+
+sheet2 <- sheet2 |> 
+  mutate(
+    transect.no = as.integer(transect.no),
+    habitat.type = as.factor(habitat.type)
+  )
+#================================================================================================================================
+
+# Habitat Description
+#================================================================================================================================
+
+s3_colnames <- c("transect", "quadrant", "herb.cover", "shrub.cover", "woody.debris", "rock.cover", "bare.soil.cover", "domq1", "domq2", "domq3", "domq4", "dom.mean", "smdr1", "smdr2", "smdr3", "smd.mean", "smnr1", "smnr2", "smnr3", "smn.mean", "leaf.litter.cover", "lldq1", "lldq2", "lldq3", "lldq4", "lld.mean")
+
+sheet3 <- read_excel("Bongcawil_THESIS.xlsx", sheet = "Habitat Description", range = "A4:Z132", col_names = s3_colnames)
+
+sheet3 <- sheet3 |> 
+  fill(transect, .direction = "down") |> 
+  mutate(
+    transect = as.integer(transect),
+    quadrant = as.integer(quadrant)
+  )
+#================================================================================================================================
+
+# Species by Transect
+#================================================================================================================================
+sheet4 <- read_excel("Bongcawil_THESIS.xlsx", sheet = "Species by Transect", range = "A1:O44")
+#================================================================================================================================
+
+# Relative Abundance
+#================================================================================================================================
+
+s5_colnames <- c("species", "esf", "smf", "a", "pf", "r")
+
+
+sheet5 <- read_excel("Bongcawil_THESIS.xlsx", sheet = "Relative Abundance", range = "A13:F26", col_names = s5_colnames)
+#================================================================================================================================
+
+# KW-Diversity Metrics
+#================================================================================================================================
+s6_colnames <- c("transect", "habitat.type", "total.reptile.abundance", "species.richness", "shannon.weiner", "simpson.diversity", "pielou.evenness")
+
+
+sheet6 <- read_excel("Bongcawil_THESIS.xlsx", sheet = "KW-Diversity Metrics", range = "A13:G55", col_names = s6_colnames)
+
+
+sheet6 <- sheet6 |> 
+  mutate(
+    transect = as.factor(transect),
+    habitat.type = as.factor(habitat.type)
+  )
+#================================================================================================================================
+
+# KW-Environmental Metrics
+#================================================================================================================================
+s7_colnames <- c("transect", "habitat.type", "total.reptile.abundance", "species.richness", "shannon.weiner", "simpson.diversity", "pielou.evenness", "canopy.cover", "air.temp", "relative.humidity", "soil.temp", "soil.ph", "soil.m.day", "soil.m.night", "herb.cover", "shrub.cover", "woody.debris", "rock.cover", "bare.soil.cover", "humus.depth", "leaf.litter.cover", "leaf.litter.depth")
+
+sheet7 <- read_excel("Bongcawil_THESIS.xlsx", sheet = "KW-Environmental Metrics", range = "A13:V55", col_names = s7_colnames)
+#================================================================================================================================
+
+# Generalized Linear Model
+#================================================================================================================================
+s8_colnames <- c("transect", "habitat.type", "total.reptile.abundance", "canopy.cover", "air.temp", "relative.humidity", "soil.temp", "soil.ph", "soil.m.day", "soil.m.night", "herb.cover", "shrub.cover", "woody.debris", "rock.cover", "bare.soil.cover", "humus.depth", "leaf.litter.cover", "leaf.litter.depth")
+
+
+
+sheet8 <- read_excel("Bongcawil_THESIS.xlsx", sheet = "Generalized Linear Model", range = "A13:R55", col_names = s8_colnames)
+#================================================================================================================================
+
+# Spearmans Rank Correlation
+#================================================================================================================================
+
+
+
+sheet9 <- read_excel("Bongcawil_THESIS.xlsx", sheet = "Spearmans Rank Correlation", range = "A13:R55", col_names = s8_colnames)
+#================================================================================================================================
+
+# Chi-square test of Independence
+#================================================================================================================================
+sheet10 <- read_excel("Bongcawil_THESIS.xlsx", sheet = "Chi-square test of independence", range = "A11:P55")
+#================================================================================================================================
+
+
+
+```
+
+## 1. Identify and characterize the reptile assemblage occurring across the different habitat types in Nug-as Limestone Forest and its immediate vicinity;
+
+```{r}
+
+composition <- sheet5 |> 
+  mutate(
+    across(esf:r, ~replace_na(.x,0))
+  ) |> 
+  mutate(
+    Total = rowSums(across(esf:r), na.rm = TRUE),
+    RA = round(Total / sum(Total)*100, 2)
+  ) |> 
+  arrange(desc(Total))
+
+
+ggplot(composition,
+       aes(x = reorder(species, RA), y = RA)) +
+  geom_col(fill = "forestgreen") + 
+  coord_flip() +
+  labs(
+    title = "Species Relative Abundance",
+    x = "Reptile Species",
+    y = "Relative Abundance"
+  )
+```
+
+```{r}
+comp.long <- composition |> 
+  pivot_longer(
+    cols = esf:r,
+    names_to = "Habitat",
+    values_to = "Abundance"
+  )
+
+habitat.RA <- comp.long |> 
+  group_by(Habitat) |> 
+  mutate(
+    RA.per.habitat = Abundance/sum(Abundance)*100
+  ) |> 
+  ungroup()
+
+
+ggplot(habitat.RA,
+       aes(x = Habitat, y = RA.per.habitat, fill = species)) +
+  geom_col() +
+  labs(
+    title = "Species Relative Abundance per Habitat Types",
+    x = "Habitat Types",
+    y = "Relative Abundance (%)",
+    fill = "Species"
+  ) +
+  theme_classic()
+```
+
+## 2. Determine and compare reptile abundance, species richness, diversity, and evenness among the different habitat types
+
+```{r}
+#Total Reptile Abundance
+
+
+tra.data = sheet4 |>
+  mutate(
+    TRANSECT = as.factor(TRANSECT),
+    TRA = rowSums(pick(-1), na.rm = TRUE)
+  )
+
+
+
+
+
+#Species Richness
+## for each transect
+tra.data <- tra.data |> 
+  mutate(
+    SR = rowSums(across(.cols = `C. annulatus`:`C. lineatus`) > 0, na.rm = TRUE)
+  )
+
+
+## for each habitat
+sr.habitat <- composition |> 
+  bind_rows(
+    composition |> 
+      summarise(
+        species = "Species.Richness",
+        across(esf:r, ~ sum(.x > 0, na.rm = TRUE))
+      )
+  )
+
+# sr.habitat[15,]
+
+
+#Shannon–Wiener Diversity Index H'
+# Use only the species columns. Blank counts indicate no recorded individuals.
+species.mat <- as.matrix(sheet4[, 2:15])
+species.mat[is.na(species.mat)] <- 0
+stopifnot(all(species.mat >= 0), !anyDuplicated(sheet4$TRANSECT))
+
+# Habitat labels, matched by transect number (not row position)
+habitat.key <- sheet2 |>
+  transmute(transect = transect.no,
+            habitat.type = recode(as.character(habitat.type),
+              "Early Secondary Mature Forest" = "Early Secondary Forest"))
+
+# Diversity formulas from the manuscript
+# H' = -sum(p_i * ln(p_i)); Simpson = 1 - sum(p_i^2)
+# J' = H'/ln(S), defined only when S > 1
+indices <- function(x) {
+  N <- sum(x)
+  S <- sum(x > 0)
+  p <- x[x > 0] / N
+  H <- if (N > 0) -sum(p * log(p)) else NA_real_
+  D <- if (N > 0) 1 - sum(p^2) else NA_real_
+  J <- if (S > 1) H / log(S) else NA_real_
+  c(TRA = N, SR = S, Shannon = H, Simpson = D, Pielou = J)
+}
+
+tra.metrics <- as.data.frame(t(apply(species.mat, 1, indices))) |>
+  mutate(transect = as.integer(as.character(sheet4$TRANSECT))) |>
+  left_join(habitat.key, by = "transect")
+stopifnot(!anyNA(tra.metrics$habitat.type), nrow(tra.metrics) == nrow(species.mat))
+print(tra.metrics, digits = 4)
+```
+
+**Data verification.** The workbook contains 43 transects (9 agroforest), whereas the manuscript reports 42 (8 agroforest). All 43 recorded transects are retained provisionally; confirm the correct sampling roster before final reporting. The species-by-transect sheet contains 37 individuals, while the pooled habitat inventory contains 44. The seven unmatched records cannot be assigned to transects from the count matrix alone. The pooled inventory is used descriptively; transect counts are used for all inferential analyses. Blank species counts are treated as zero, conditional on confirmation that all listed transects were surveyed. Diversity is undefined for empty transects; Pielou evenness is also undefined for single-species transects. The habitat name in the workbook is standardized to the manuscript wording.
+
+### Habitat-level diversity (pooled inventory)
+
+```{r}
+habitat.metrics <- as.data.frame(t(apply(as.matrix(composition[, c("esf", "smf", "a", "pf", "r")]), 2, indices)))
+habitat.metrics$Habitat <- c("Early Secondary Forest", "Secondary Mature Forest", "Agroforest", "Plantation Forest", "Roadside")
+print(habitat.metrics[, c("Habitat", "TRA", "SR", "Shannon", "Simpson", "Pielou")], row.names = FALSE, digits = 4)
+
+# Compare pooled inventory with transect counts
+tra.metrics |>
+  group_by(habitat.type) |>
+  summarise(Transects = n(), Individuals = sum(TRA),
+            Nonempty = sum(TRA > 0), .groups = "drop") |>
+  print()
+```
+
+### Kruskal–Wallis tests
+
+Use transects as replicates, not the five pooled habitat values. Tests are exploratory because transects are nested within local sampling areas and spatial independence is not verified. Undefined indices are omitted, not replaced by zero. Evenness may have too few usable observations to compare habitats.
+
+```{r}
+# Basic summaries and tests; at least two groups with two observations each
+metric.names <- c("TRA", "SR", "Shannon", "Simpson", "Pielou")
+summary.metrics <- tra.metrics |>
+  pivot_longer(all_of(metric.names), names_to = "Metric", values_to = "Value") |>
+  group_by(habitat.type, Metric) |>
+  summarise(n = sum(!is.na(Value)),
+            Median = if (n > 0) median(Value, na.rm = TRUE) else NA_real_,
+            IQR = if (n > 0) IQR(Value, na.rm = TRUE) else NA_real_, .groups = "drop")
+print(summary.metrics, digits = 3)
+
+kw <- function(data, variable) {
+  d <- data.frame(y = data[[variable]], group = data$habitat.type)
+  d <- d[complete.cases(d), ]
+  sizes <- table(d$group)
+  if (length(sizes) < 2 || any(sizes < 2) || length(unique(d$y)) < 2) {
+    return(data.frame(Variable = variable, n = nrow(d), H = NA_real_,
+                      df = NA_real_, p = NA_real_))
+  }
+  fit <- kruskal.test(y ~ group, data = d)
+  data.frame(Variable = variable, n = nrow(d), H = unname(fit$statistic),
+             df = unname(fit$parameter), p = fit$p.value)
+}
+kw.div <- bind_rows(lapply(metric.names, function(v) kw(tra.metrics, v)))
+print(kw.div, digits = 4)
+
+# Pairwise Wilcoxon tests with Holm adjustment, only after significant KW
+for (v in kw.div$Variable[which(kw.div$p < 0.05)]) {
+  cat("\n", v, "\n")
+  print(pairwise.wilcox.test(tra.metrics[[v]], tra.metrics$habitat.type,
+                            p.adjust.method = "holm", exact = FALSE))
+}
+```
+
+## 3. Determine the distribution and occurrence patterns of reptile species across the different habitat types
+
+```{r}
+# Pooled habitat occurrence: 1 = recorded, 0 = not recorded
+occurrence <- composition |>
+  select(species, esf:r) |>
+  mutate(across(esf:r, ~ as.integer(.x > 0)),
+         Habitats = rowSums(across(esf:r)))
+print(occurrence)
+
+# Species-specific occurrence by transect: presence/absence x habitat
+# Fisher's exact test when chi-square expected counts are sparse
+occ.tests <- bind_rows(lapply(seq_len(ncol(species.mat)), function(j) {
+  tab <- table(factor(species.mat[, j] > 0, levels = c(FALSE, TRUE)),
+               tra.metrics$habitat.type)
+  if (any(rowSums(tab) == 0)) return(data.frame(Species = colnames(species.mat)[j], Test = "Not testable", p = NA_real_))
+  chi <- suppressWarnings(chisq.test(tab, correct = FALSE))
+  sparse <- any(chi$expected < 1) || mean(chi$expected < 5) > 0.20
+  p <- if (sparse) fisher.test(tab)$p.value else chi$p.value
+  data.frame(Species = colnames(species.mat)[j], Test = if (sparse) "Fisher" else "Chi-square", p = p)
+})) |>
+  mutate(p.Holm = p.adjust(p, method = "holm"))
+print(occ.tests, digits = 4)
+```
+
+### Bray–Curtis, NMDS and PERMANOVA
+
+Empty transects are excluded because Bray–Curtis is undefined for pairs of empty samples. The analysis therefore describes composition conditional on detection. Small sample sizes and sparse communities limit inference.
+
+```{r}
+# install.packages("vegan")
+library(vegan)
+keep <- rowSums(species.mat) > 0
+community <- species.mat[keep, , drop = FALSE]
+community <- community[, colSums(community) > 0, drop = FALSE]
+meta <- tra.metrics[keep, ]
+set.seed(123)
+bray <- vegdist(community, method = "bray")
+# Ordination may be unstable with few nonempty transects
+nmds <- try(metaMDS(community, distance = "bray", k = 2,
+                    trymax = 100, autotransform = FALSE, trace = 0), silent = TRUE)
+if (!inherits(nmds, "try-error")) {
+  print(nmds$stress)
+  pts <- as.data.frame(scores(nmds, display = "sites"))
+  pts$Habitat <- meta$habitat.type
+  print(ggplot(pts, aes(NMDS1, NMDS2, colour = Habitat)) + geom_point(size = 3) + theme_classic())
+} else print(nmds)
+# PERMANOVA assumes exchangeable transects; exploratory, not a site-adjusted test
+print(adonis2(bray ~ habitat.type, data = meta, permutations = 999))
+# Check whether dispersions differ; use only groups with >= 2 nonempty transects
+replicated <- meta$habitat.type %in% names(which(table(meta$habitat.type) >= 2))
+if (length(unique(meta$habitat.type[replicated])) >= 2) {
+  bd <- betadisper(vegdist(community[replicated, , drop = FALSE], method = "bray"),
+                  factor(meta$habitat.type[replicated]))
+  print(permutest(bd, permutations = 999))
+}
+```
+
+## 4. Measure selected environmental variables across the different habitat types
+
+Use the workbook's transect-level environmental summaries. Relative humidity is recorded as a proportion and converted to percent; canopy cover in the summary sheet is already expressed as percent. Soil moisture is retained separately for day and night. Transect 1 has an air temperature reading of 56 degrees C in the raw Habitat Assessment sheet; this is flagged as a potential recording error. Provisionally omit only that reading and recompute its transect mean from the other eight readings, pending verification.
+
+```{r}
+env.names <- s7_colnames[8:22]
+environment <- sheet7 |>
+  select(transect, all_of(env.names)) |>
+  mutate(transect = as.integer(transect), relative.humidity = relative.humidity * 100)
+# Recompute the flagged mean using the raw readings (without editing the source)
+air.cols <- c("attp0r1", "attp0r2", "attp0r3", "attp5r1", "attp5r2", "attp5r3", "attp10r1", "attp10r2", "attp10r3")
+air1 <- unlist(sheet2[sheet2$transect.no == 1, air.cols], use.names = FALSE)
+air1[air1 == 56] <- NA_real_
+environment$air.temp[environment$transect == 1] <- mean(air1, na.rm = TRUE)
+stopifnot(!anyDuplicated(environment$transect))
+env.data <- tra.metrics |>
+  left_join(environment, by = "transect")
+
+# Mean and standard deviation by habitat (transect is the sampling unit)
+env.summary <- env.data |>
+  pivot_longer(all_of(env.names), names_to = "Variable", values_to = "Value") |>
+  group_by(Variable, habitat.type) |>
+  summarise(n = sum(!is.na(Value)), Mean = mean(Value, na.rm = TRUE),
+            SD = sd(Value, na.rm = TRUE), .groups = "drop")
+print(env.summary, digits = 2)
+
+kw.env <- bind_rows(lapply(env.names, function(v) kw(env.data, v)))
+print(kw.env, digits = 4)
+for (v in kw.env$Variable[which(kw.env$p < 0.05)]) {
+  cat("\n", v, "\n")
+  print(pairwise.wilcox.test(env.data[[v]], env.data$habitat.type,
+                            p.adjust.method = "holm", exact = FALSE))
+}
+```
+
+## 5. Determine the relationships between reptile abundance and selected environmental variables across the different habitat types
+
+### Spearman rank correlation
+
+```{r}
+spearman <- bind_rows(lapply(env.names, function(v) {
+  d <- env.data[complete.cases(env.data[, c("TRA", v)]), ]
+  if (nrow(d) < 3 || length(unique(d[[v]])) < 2 || length(unique(d$TRA)) < 2)
+    return(data.frame(Variable = v, n = nrow(d), rho = NA_real_, p = NA_real_))
+  fit <- cor.test(d$TRA, d[[v]], method = "spearman", exact = FALSE)
+  data.frame(Variable = v, n = nrow(d), rho = unname(fit$estimate), p = fit$p.value)
+})) |>
+  mutate(p.Holm = p.adjust(p, method = "holm"))
+print(spearman, digits = 4)
+```
+
+### Negative binomial GLM
+
+With only 43 transects and 37 individuals, fitting all 15 environmental predictors together would risk overfitting. Use a small exploratory model with canopy cover and air temperature, chosen for ecological relevance rather than statistical significance. Coefficients are associations, not causal effects. Survey effort is assumed comparable because actual survey durations are not supplied in the analysis sheets. This model is not adjusted for habitat or spatial clustering.
+
+```{r}
+model.data <- env.data |>
+  select(TRA, canopy.cover, air.temp) |>
+  drop_na()
+# Check predictor correlation and count overdispersion
+cor(model.data$canopy.cover, model.data$air.temp, method = "spearman")
+c(Mean = mean(model.data$TRA), Variance = var(model.data$TRA))
+# Express canopy cover in 10-percentage-point units
+model.data$canopy10 <- model.data$canopy.cover / 10
+# If strongly correlated, retain canopy only to avoid unstable coefficients
+form <- if (abs(cor(model.data$canopy10, model.data$air.temp, method = "spearman")) >= 0.7)
+  TRA ~ canopy10 else TRA ~ canopy10 + air.temp
+pois <- glm(form, family = poisson, data = model.data)
+dispersion <- sum(residuals(pois, type = "pearson")^2) / df.residual(pois)
+print(dispersion)
+nb <- try(MASS::glm.nb(form, data = model.data), silent = TRUE)
+if (!inherits(nb, "try-error") && isTRUE(nb$converged) && is.finite(nb$theta)) {
+  print(summary(nb))
+  print(AIC(pois, nb))
+  fit <- if (dispersion > 1 && AIC(nb) < AIC(pois)) nb else pois
+} else {
+  print("Negative binomial fit failed; using Poisson as a provisional alternative.")
+  fit <- pois
+}
+print(family(fit)$family)
+b <- coef(summary(fit))
+print(data.frame(Term = rownames(b), Estimate = b[, 1], SE = b[, 2],
+                        IRR = exp(b[, 1]), Lower95 = exp(b[, 1] - 1.96*b[, 2]),
+                        Upper95 = exp(b[, 1] + 1.96*b[, 2]), p = b[, 4]), digits = 4)
+```
+
+All tests use a nominal significance level of 0.05. Holm-adjusted probabilities are provided for species occurrence, Spearman correlations and post hoc comparisons; the omnibus diversity and environmental tests are exploratory. Confirm the sampling roster, missing inventory records, the flagged temperature, and independence of transects before final interpretation.

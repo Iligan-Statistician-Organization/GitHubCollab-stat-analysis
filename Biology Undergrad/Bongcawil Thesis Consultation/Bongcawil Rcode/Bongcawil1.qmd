@@ -221,10 +221,19 @@ tra.data <- tra.data |>
 
 
 ## for each habitat
-composition |> 
+sr.habitat <- composition |> 
   bind_rows(
-    summarise(Species.Richness = n_distinct())
+    composition |> 
+      summarise(
+        species = "Species.Richness",
+        across(esf:r, ~ sum(.x > 0, na.rm = TRUE))
+      )
   )
+
+# sr.habitat[15,]
+
+
+#Shannon–Wiener Diversity Index H'
 
 
 ```
